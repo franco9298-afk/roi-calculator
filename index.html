@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F5F7">
+<title>畜牧防線 ROI 試算器</title>
+<style>
+:root{
+  --bg:#F5F5F7; --card:#FFFFFF; --text:#1D1D1F; --text2:#6E6E73; --text3:#86868B;
+  --line:rgba(0,0,0,.08); --line2:rgba(0,0,0,.05); --fill:#F2F2F4;
+  --blue:#0071E3; --blue-soft:rgba(0,113,227,.08);
+  --green:#1D8A3E; --green-bg:#EAF6EE; --red:#C9271B; --red-bg:#FCEDEC;
+  --orange:#A85A00; --orange-bg:#FFF5E6;
+  --r-card:18px; --r-sm:12px;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:15px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;min-height:100vh;overflow-x:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+input{font:inherit;color:inherit}
+.num,.k-val,input,td,.v{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+/* ── Nav ── */
+.nav{position:sticky;top:0;z-index:50;background:rgba(245,245,247,.72);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid var(--line);padding:10px 16px 12px;padding-top:max(10px,env(safe-area-inset-top))}
+.nav-in{max-width:1120px;margin:0 auto}
+.nav-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.brand{font-size:17px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{font-weight:400;color:var(--text3);font-size:13px;margin-left:6px}
+.switch{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);flex-shrink:0;padding:4px 0}
+.switch .tr{width:44px;height:26px;border-radius:13px;background:#E3E3E8;position:relative;transition:background .25s}
+.switch .tr::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;
+  box-shadow:0 2px 4px rgba(0,0,0,.18);transition:transform .25s cubic-bezier(.3,.7,.4,1)}
+.switch[aria-checked="true"] .tr{background:#34C759}
+.switch[aria-checked="true"] .tr::after{transform:translateX(18px)}
+.seg{position:relative;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(118,118,128,.12);border-radius:10px;padding:2px}
+.seg-ind{position:absolute;top:2px;bottom:2px;left:2px;width:calc((100% - 4px)/4);border-radius:8px;background:#fff;
+  box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04);transition:transform .3s cubic-bezier(.3,.7,.4,1)}
+.seg button{position:relative;z-index:1;height:32px;font-size:13px;font-weight:500;color:var(--text);border-radius:8px;white-space:nowrap}
+.seg button[aria-selected="true"]{font-weight:600}
+.seg .lg{display:none}
+@media(min-width:520px){.seg .lg{display:inline}.seg{max-width:520px}}
+
+/* ── Layout ── */
+main{max-width:1120px;margin:0 auto;padding:20px 16px 40px}
+.page{display:none;animation:fade .3s ease}
+.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.page-h{margin:4px 2px 14px}
+.page-h h1{font-size:26px;font-weight:700;letter-spacing:-.02em}
+.page-h p{color:var(--text2);font-size:14px;margin-top:2px}
+.layout{display:grid;gap:16px}
+@media(min-width:900px){
+  .layout{grid-template-columns:minmax(330px,380px) 1fr;align-items:start}
+  .col-in{position:sticky;top:118px}
+}
+.col-in,.col-out{display:grid;gap:16px;min-width:0}
+.card{background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow);border:1px solid var(--line2);padding:18px;min-width:0}
+.card-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.card h2{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.sub,.hint{font-size:13px;color:var(--text2)}
+.tag{font-size:11px;font-weight:600;color:var(--text2);background:var(--fill);border-radius:6px;padding:2px 7px}
+
+/* ── Hero KPI ── */
+.hero{display:grid;gap:10px;grid-template-columns:1fr;margin-bottom:16px}
+@media(min-width:480px){.hero{grid-template-columns:1fr 1fr}}
+.kpi{background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow);border:1px solid var(--line2);padding:14px 16px;min-width:0}
+.kpi.be{grid-column:1/-1;background:linear-gradient(180deg,#fff,#FBFBFD)}
+@media(min-width:700px){.hero{grid-template-columns:1.25fr 1fr 1fr}.kpi.be{grid-column:auto}}
+.k-label{font-size:12px;font-weight:600;color:var(--text2);letter-spacing:.01em}
+.k-val{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin-top:4px;overflow-wrap:break-word;word-break:keep-all}
+.kpi.be .k-val{font-size:30px}
+.k-sub{font-size:12.5px;color:var(--text2);margin-top:3px;overflow-wrap:anywhere}
+.pos{color:var(--green)} .neg{color:var(--red)} .mut{color:var(--text3)}
+
+/* ── Alerts ── */
+.alerts{display:grid;gap:8px;margin-bottom:16px}
+.alerts:empty{display:none}
+.alert{display:flex;gap:10px;align-items:flex-start;border-radius:var(--r-sm);padding:11px 14px;font-size:13.5px;line-height:1.5}
+.alert i{font-style:normal;font-weight:700;flex-shrink:0;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:12px;margin-top:1px;color:#fff}
+.alert.err{background:var(--red-bg);color:#8E1B12}.alert.err i{background:var(--red)}
+.alert.warn{background:var(--orange-bg);color:#7A4300}.alert.warn i{background:#E08600}
+.alert.info{background:var(--blue-soft);color:#00489A}.alert.info i{background:var(--blue)}
+
+/* ── Fields ── */
+.fields{display:grid;gap:6px}
+.field{padding:10px 0 8px;border-bottom:1px solid var(--line2)}
+.field:last-child{border-bottom:0}
+.f-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.f-top label{font-size:14px;font-weight:500;min-width:0}
+.inbox{display:flex;align-items:center;background:var(--fill);border-radius:10px;height:38px;padding:0 10px 0 4px;
+  border:1px solid transparent;transition:border-color .2s,box-shadow .2s,background .2s;flex-shrink:0;width:min(190px,52%)}
+.inbox:focus-within{background:#fff;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,113,227,.15)}
+.inbox input{flex:1;min-width:0;width:100%;border:0;background:transparent;outline:0;text-align:right;font-size:16px;font-weight:600;padding:0 6px;height:100%}
+.unit{font-size:12px;color:var(--text3);white-space:nowrap}
+.field.bad .inbox{background:var(--orange-bg);border-color:#F2B35C}
+.field.flash .inbox{animation:flash 1.4s ease}
+@keyframes flash{0%,40%{background:#DDF0FF;border-color:var(--blue)}100%{}}
+.f-hint{font-size:12px;color:var(--text3);margin-top:2px}
+.f-err{font-size:12px;color:var(--orange);margin-top:3px;font-weight:500}
+.f-err:empty{display:none}
+
+/* ── Range ── */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:4px 0 0;cursor:pointer;touch-action:pan-y;--p:50%}
+input[type=range]:focus{outline:none}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--blue) var(--p),#DCDCE0 var(--p))}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:#DCDCE0}
+input[type=range]::-moz-range-progress{height:4px;border-radius:2px;background:var(--blue)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;margin-top:-10px;
+  box-shadow:0 0 0 .5px rgba(0,0,0,.04),0 3px 8px rgba(0,0,0,.16),0 3px 1px rgba(0,0,0,.06);transition:transform .15s}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:0;box-shadow:0 3px 8px rgba(0,0,0,.18)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
+input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(0,113,227,.25),0 3px 8px rgba(0,0,0,.16)}
+
+/* ── Buttons ── */
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.btn{height:44px;border-radius:12px;font-size:15px;font-weight:600;padding:0 14px;transition:background .2s,transform .1s,opacity .2s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.primary:hover{background:#0077ED}
+.btn.ghost{background:var(--fill);color:var(--blue)}
+.btn.ghost:hover{background:#E8E8ED}
+.btn.block{width:100%;height:50px;font-size:16px}
+.btn:disabled{opacity:.4;pointer-events:none}
+
+/* ── Rows ── */
+.rows{display:grid}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border-bottom:1px solid var(--line2)}
+.row:last-child{border-bottom:0}
+.row .l{font-size:14px;color:var(--text);min-width:0}
+.row .l small{display:block;font-size:11.5px;color:var(--text3);margin-top:1px}
+.row .v{font-size:16px;font-weight:600;text-align:right;overflow-wrap:anywhere;min-width:0}
+.row.key .v{font-size:18px;color:var(--blue)}
+
+/* ── Scenarios ── */
+.scen-grid{display:grid;gap:10px}
+@media(min-width:620px){.scen-grid{grid-template-columns:repeat(3,1fr)}}
+.scen{border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;background:#fff}
+.scen.mid{border-color:rgba(0,113,227,.35);box-shadow:0 0 0 3px rgba(0,113,227,.06)}
+.s-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.s-name{font-size:13px;font-weight:600;color:var(--text2)}
+.s-up{font-size:12px;font-weight:700;color:var(--blue);background:var(--blue-soft);padding:2px 8px;border-radius:20px}
+.s-net{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.25;overflow-wrap:break-word;word-break:keep-all}
+.s-netl{font-size:11.5px;color:var(--text3)}
+.s-roi{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;padding:3px 9px;border-radius:8px}
+.s-roi.pos{background:var(--green-bg)}.s-roi.neg{background:var(--red-bg)}.s-roi.mut{background:var(--fill)}
+.s-list{margin-top:10px;border-top:1px solid var(--line2);padding-top:8px;display:grid;gap:4px}
+.s-list div{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--text2)}
+.s-list b{font-weight:600;color:var(--text);text-align:right;overflow-wrap:anywhere}
+.scen.over{background:var(--fill)}
+.s-over{font-size:13px;color:var(--orange);line-height:1.5;padding:6px 0}
+
+/* ── Simulator ── */
+.sim-top{display:flex;align-items:center;justify-content:center;gap:18px;margin:4px 0 6px}
+.step{width:44px;height:44px;border-radius:50%;background:var(--fill);font-size:22px;font-weight:500;color:var(--blue);display:grid;place-items:center}
+.step:active{background:#E3E3E8}
+.sim-read{text-align:center;min-width:130px}
+.sim-read b{font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.sim-read small{display:block;font-size:12px;color:var(--text2)}
+.sim-track{position:relative;padding-top:18px}
+.sim-track input[type=range]{height:40px}
+.sim-track input[type=range]::-webkit-slider-thumb{width:30px;height:30px;margin-top:-13px}
+.sim-track input[type=range]::-moz-range-thumb{width:30px;height:30px}
+.be-mark{position:absolute;top:0;left:calc(15px + (100% - 30px) * var(--bp,0));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.be-mark span{font-size:10.5px;font-weight:600;color:var(--green);background:var(--green-bg);border-radius:5px;padding:0 5px;white-space:nowrap}
+.be-mark::after{content:"";width:2px;height:16px;background:var(--green);border-radius:1px;margin-top:2px;opacity:.7}
+.be-mark[hidden]{display:none}
+.sim-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--text3);padding:0 4px}
+.sim-out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+@media(min-width:620px){.sim-out{grid-template-columns:repeat(4,1fr)}}
+.tile{background:var(--fill);border-radius:12px;padding:10px 12px;min-width:0}
+.tile .tl{font-size:11.5px;color:var(--text2);font-weight:500}
+.tile .tv{font-size:17px;font-weight:700;margin-top:2px;overflow-wrap:anywhere;line-height:1.3}
+.sim-warn{margin-top:10px}
+
+/* ── Matrix ── */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
+table.matrix{width:100%;border-collapse:separate;border-spacing:4px;min-width:300px}
+.matrix th{font-size:12px;font-weight:600;color:var(--text2);padding:6px 4px;text-align:center}
+.matrix th.rh{text-align:left;white-space:nowrap}
+.matrix td{text-align:center;font-size:13.5px;font-weight:600;padding:10px 4px;border-radius:9px;white-space:nowrap}
+.matrix tr.cur th.rh{color:var(--blue)}
+.matrix tr.cur td{outline:2px solid rgba(0,113,227,.45);outline-offset:-2px}
+.cur-tag{font-size:10px;color:#fff;background:var(--blue);border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:1px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--text2);margin-top:8px;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.legend .lp::before{background:rgba(52,199,89,.35)}.legend .ln::before{background:rgba(255,59,48,.28)}
+
+/* ── Advanced ── */
+details.adv{padding:0}
+details.adv summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+details.adv summary::-webkit-details-marker{display:none}
+.chev{width:28px;height:28px;border-radius:50%;background:var(--fill);display:grid;place-items:center;flex-shrink:0;transition:transform .25s}
+.chev::before{content:"";width:7px;height:7px;border-right:2px solid var(--text2);border-bottom:2px solid var(--text2);transform:rotate(45deg) translate(-1px,-1px)}
+details[open] .chev{transform:rotate(180deg)}
+.adv-on{font-size:11px;font-weight:700;color:var(--green);background:var(--green-bg);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.adv-body{padding:0 18px 18px}
+.cmp{margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cmp-h,.cmp-r{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:8px;padding:10px 12px;align-items:center}
+.cmp-h{background:var(--fill);font-size:12px;font-weight:600;color:var(--text2)}
+.cmp-h div:not(:first-child),.cmp-r div:not(:first-child){text-align:right}
+.cmp-r{border-top:1px solid var(--line2);font-size:13.5px}
+.cmp-r div{min-width:0;overflow-wrap:anywhere}
+.cmp-r small{display:block;font-size:11px;color:var(--text3);font-weight:500}
+.cmp-r b{font-weight:600}
+.cmp-note{font-size:12.5px;color:var(--text2);margin-top:10px;line-height:1.6}
+
+/* ── Feed apply ── */
+.apply-card p{font-size:13.5px;color:var(--text2);margin-bottom:12px}
+.link-note{font-size:12px;color:var(--text3);margin-top:2px}
+.link-btn{color:var(--blue);font-weight:600;font-size:12px}
+
+/* ── Present params ── */
+.present-params{display:none}
+
+/* ── Footer ── */
+footer{max-width:1120px;margin:0 auto;padding:0 16px calc(40px + env(safe-area-inset-bottom))}
+.disc{background:var(--card);border:1px solid var(--line2);border-radius:var(--r-card);padding:16px 18px;font-size:12.5px;color:var(--text2);line-height:1.7}
+.disc b{color:var(--text)}
+.disc ol{padding-left:18px;margin-top:6px}
+.disc a{color:var(--blue);text-decoration:none;word-break:break-all}
+
+/* ── Toast ── */
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:rgba(29,29,31,.92);color:#fff;font-size:14px;font-weight:500;padding:11px 18px;border-radius:14px;z-index:100;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:opacity .25s,transform .25s;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ── Presentation mode ── */
+body.present .col-in,body.present .hint,body.present .f-hint,body.present .row .l small,
+body.present details.adv,body.present .page-h p,body.present .s-list,body.present .legend,body.present footer .disc ol{display:none}
+body.present .layout{grid-template-columns:1fr}
+body.present .present-params{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 16px}
+.pp{font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 11px;color:var(--text2)}
+.pp b{color:var(--text);font-weight:600}
+body.present .hero{grid-template-columns:1fr;gap:12px}
+body.present .kpi{padding:20px 22px}
+body.present .k-label{font-size:15px}
+body.present .k-val{font-size:clamp(34px,9vw,54px)}
+body.present .kpi.be .k-val{font-size:clamp(38px,10vw,62px)}
+body.present .k-sub{font-size:15px}
+@media(min-width:900px){body.present .hero{grid-template-columns:1.2fr 1fr 1fr}}
+body.present .s-net{font-size:28px}
+body.present .page-h h1{font-size:30px}
+body.present .feed-out .row .v{font-size:20px}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <div class="nav-top">
+      <div class="brand">畜牧防線 ROI 試算器<small>示範版</small></div>
+      <button class="switch" id="presentBtn" role="switch" aria-checked="false" aria-label="現場簡報模式">
+        <span>簡報模式</span><span class="tr"></span>
+      </button>
+    </div>
+    <div class="seg" role="tablist" aria-label="模組">
+      <div class="seg-ind" id="segInd"></div>
+      <button role="tab" data-tab="pig" aria-selected="true">豬場</button>
+      <button role="tab" data-tab="broiler" aria-selected="false">肉雞場</button>
+      <button role="tab" data-tab="layer" aria-selected="false">蛋雞場</button>
+      <button role="tab" data-tab="feed" aria-selected="false">飼料廠<span class="lg">換算</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<footer>
+  <div class="disc">
+    <b>試算說明</b>：預設值為示範計算邏輯（非實測、非產品試驗結果），實際效益受現場管理、疾病與價格波動影響。本試算採保守估計，未納入延遲出欄、欄位利用率、用藥、疫苗與人工等隱性成本；如需納入，請使用各模組的「隱性成本與進階效益（選填）」，結果會與保守基準分開顯示。
+    <ol>
+      <li>飼料費約占肉豬總生產費用 62%（民國 108 年一貫場記帳農戶）：公平交易委員會（2020）。<a href="https://www.ftc.gov.tw/upload/selfanalysis/10902.pdf" target="_blank" rel="noopener">ftc.gov.tw/upload/selfanalysis/10902.pdf</a></li>
+      <li>一頭豬養到 120 公斤約吃 300 公斤飼料：林雍益（2022），國立臺灣大學碩士論文。<a href="https://tdr.lib.ntu.edu.tw/bitstream/123456789/86081/1/ntu-110-2.pdf" target="_blank" rel="noopener">tdr.lib.ntu.edu.tw/…/ntu-110-2.pdf</a></li>
+    </ol>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ═════════ 計算引擎（純函式，不碰 DOM） ═════════ -->
+<script id="engine">
+const Engine = (() => {
+  // 小數位數；科學記號或非有限值回傳 -1（改走一般浮點）
+  function decs(x) {
+    if (!Number.isFinite(x)) return -1;
+    const s = String(x);
+    if (/e/i.test(s)) return -1;
+    const i = s.indexOf('.');
+    return i < 0 ? 0 : s.length - i - 1;
+  }
+  // 十進位精確乘法：先轉整數相乘再除回，消除 9×2.1=18.900000000000002 這類尾差
+  function mul(a, b) {
+    const da = decs(a), db = decs(b);
+    if (da < 0 || db < 0 || da + db > 15) return a * b;
+    const ia = Math.round(a * 10 ** da), ib = Math.round(b * 10 ** db);
+    const p = ia * ib;
+    if (!Number.isSafeInteger(ia) || !Number.isSafeInteger(ib) || !Number.isSafeInteger(p)) return a * b;
+    return p / 10 ** (da + db);
+  }
+  // 十進位精確加法
+  function add(a, b) {
+    const da = decs(a), db = decs(b);
+    if (da < 0 || db < 0) return a + b;
+    const d = Math.max(da, db);
+    if (d > 15) return a + b;
+    const f = 10 ** d;
+    const ia = Math.round(a * f), ib = Math.round(b * f);
+    const s = ia + ib;
+    if (!Number.isSafeInteger(ia) || !Number.isSafeInteger(ib) || !Number.isSafeInteger(s)) return a + b;
+    return s / f;
+  }
+  const sub = (a, b) => add(a, -b);
+  const div = (a, b) => (b === 0 ? null : a / b);
+
+  /** 豬場／肉雞場／蛋雞場共用。kind: 'pig' | 'broiler' | 'layer'
+   *  v: 輸入值（比率以 % 數字輸入，如 92）；adv: { a, b } 每頭進階效益（NT$）
+   *  所有中間值保留完整小數，不做任何四捨五入。 */
+  function livestock(kind, v, adv = { a: 0, b: 0 }) {
+    const heads = v.heads;
+    const base = mul(v.rate, 0.01);
+    let unitRev, extraCost;
+    if (kind === 'layer') {
+      unitRev = mul(v.egg, v.eggPrice);                    // 多存活一隻蛋收入 = 增產蛋量 × 蛋價
+      extraCost = mul(mul(v.egg, v.fcr), v.feed);          // 追加飼料成本 = 增產蛋量 × 料蛋比 × 飼料價格
+    } else {
+      unitRev = mul(v.weight, v.price);                    // 每頭售價 = 上市體重 × 毛豬（雞）價格
+      extraCost = v.extra;                                 // 多活一頭追加成本
+    }
+    const netPer = sub(unitRev, extraCost);                // 多活一頭淨收入
+    const totalCost = mul(heads, v.cost);                  // 產品總成本
+    const canRecover = netPer > 0;
+    const beHeads = canRecover ? totalCost / netPer : null;                    // 損益兩平所需多活頭數
+    const beUplift = canRecover && heads > 0 ? totalCost / netPer / heads : null; // 損益兩平所需提升（比率）
+    const headroom = sub(1, base);
+    const advPer = add(adv.a || 0, adv.b || 0);
+    const advTotal = mul(heads, advPer);
+    const advBeHeads = canRecover ? Math.max(0, sub(totalCost, advTotal)) / netPer : null;
+    const advBeUplift = canRecover && heads > 0 ? advBeHeads / heads : null;
+
+    function scen(u) {
+      const newRate = add(base, u);
+      const over = newRate > 1 + 1e-12;
+      const addHeads = mul(heads, u);                      // 增加上市頭數 = 頭數 × 提升幅度
+      const addNet = mul(addHeads, netPer);                // 增加淨收入
+      const net = sub(addNet, totalCost);                  // 淨效益
+      const roi = totalCost > 0 ? net / totalCost : null;  // ROI
+      const advNet = add(net, advTotal);
+      const advRoi = totalCost > 0 ? advNet / totalCost : null;
+      return { u, newRate, over, addHeads, addNet, totalCost, net, roi, advNet, advRoi };
+    }
+    // 敏感度：毛豬價格 p 下，提升 u 的淨效益（同 Excel：頭數×u×(體重×p−追加成本)−產品總成本）
+    function sens(p, u) {
+      return sub(mul(mul(heads, u), sub(mul(v.weight, p), v.extra)), totalCost);
+    }
+    return { heads, base, unitRev, extraCost, netPer, totalCost, canRecover, beHeads, beUplift,
+             headroom, advPer, advTotal, advBeHeads, advBeUplift, scen, sens };
+  }
+
+  /** 飼料廠換算；pigNetPer 連動豬場「多活一頭淨收入」 */
+  function feed(v, pigNetPer) {
+    const perTon = mul(v.dose, v.unitPrice);               // 每噸飼料增加成本
+    const perHead = mul(perTon, v.intake);                 // 每頭豬添加成本
+    const ok = pigNetPer > 0;
+    const everyN = ok && perHead > 0 ? pigNetPer / perHead : null;  // 每多少頭需多活 1 頭
+    const beUplift = ok ? perHead / pigNetPer : null;               // 損益兩平所需育成率提升
+    return { perTon, perHead, netPer: pigNetPer, ok, everyN, beUplift };
+  }
+
+  return { decs, mul, add, sub, div, livestock, feed };
+})();
+</script>
+
+<!-- ═════════ 介面 ═════════ -->
+<script>
+(() => {
+'use strict';
+
+/* ── 欄位設定（預設值 = 示範值）── s: [滑桿最小, 滑桿最大, 步長]；min/max 為允許輸入範圍 */
+const F = {
+  pig: [
+    { k:'heads',  label:'年入保育頭數',     unit:'頭',      def:10000, min:0, max:10000000, s:[0,50000,100],   dp:0 },
+    { k:'rate',   label:'基準育成率',       unit:'%',       def:92,    min:0, max:100,      s:[50,100,0.1],    dp:2, hint:'保育至上市', pct:true },
+    { k:'weight', label:'上市體重',         unit:'kg',      def:120,   min:0, max:1000,     s:[60,180,1],      dp:2 },
+    { k:'price',  label:'毛豬價格',         unit:'NT$/kg',  def:90,    min:0, max:100000,   s:[40,150,0.5],    dp:2, hint:'請填當期拍賣價' },
+    { k:'extra',  label:'多活一頭追加成本', unit:'NT$/頭',  def:4500,  min:0, max:1000000,  s:[0,12000,50],    dp:2, hint:'主要為後續飼料，依死亡時間點調整' },
+    { k:'cost',   label:'產品成本',         unit:'NT$/頭',  def:60,    min:0, max:100000,   s:[0,300,1],       dp:4, hint:'可由「飼料廠換算」一鍵帶入' },
+  ],
+  broiler: [
+    { k:'heads',  label:'每批入雛數',       unit:'隻',      def:30000, min:0, max:10000000, s:[0,100000,500],  dp:0 },
+    { k:'rate',   label:'基準育成率',       unit:'%',       def:94,    min:0, max:100,      s:[60,100,0.1],    dp:2, pct:true },
+    { k:'weight', label:'上市體重',         unit:'kg',      def:2,     min:0, max:100,      s:[1,4,0.05],      dp:2 },
+    { k:'price',  label:'毛雞價格',         unit:'NT$/kg',  def:40,    min:0, max:100000,   s:[15,80,0.5],     dp:2, hint:'示範值，請填當期價格' },
+    { k:'extra',  label:'多活一隻追加成本', unit:'NT$/隻',  def:40,    min:0, max:100000,   s:[0,120,1],       dp:2, hint:'主要為後續飼料' },
+    { k:'cost',   label:'產品成本',         unit:'NT$/隻',  def:0.5,   min:0, max:10000,    s:[0,5,0.05],      dp:4 },
+  ],
+  layer: [
+    { k:'heads',    label:'飼養隻數',             unit:'隻',        def:50000, min:0, max:10000000, s:[0,200000,1000], dp:0 },
+    { k:'rate',     label:'基準期間存活率',       unit:'%',         def:92,    min:0, max:100,      s:[60,100,0.1],    dp:2, pct:true },
+    { k:'egg',      label:'每多存活一隻增產蛋量', unit:'kg',        def:9,     min:0, max:1000,     s:[0,25,0.1],      dp:2, hint:'依死亡發生時間點估算' },
+    { k:'eggPrice', label:'蛋價',                 unit:'NT$/kg',    def:40,    min:0, max:100000,   s:[15,90,0.5],     dp:2, hint:'示範值，請填當期價格' },
+    { k:'fcr',      label:'料蛋比',               unit:'kg料/kg蛋', def:2.1,   min:0, max:20,       s:[1.5,3.5,0.01],  dp:3 },
+    { k:'feed',     label:'飼料價格',             unit:'NT$/kg',    def:12,    min:0, max:10000,    s:[5,30,0.1],      dp:2 },
+    { k:'cost',     label:'產品成本',             unit:'NT$/隻/期', def:1.5,   min:0, max:10000,    s:[0,10,0.05],     dp:4 },
+  ],
+  feed: [
+    { k:'dose',      label:'建議添加量',   unit:'kg/噸',  def:1,   min:0, max:1000,   s:[0,5,0.05],     dp:3, hint:'依產品規格書' },
+    { k:'unitPrice', label:'產品單價',     unit:'NT$/kg', def:200, min:0, max:100000, s:[0,1000,5],     dp:2, hint:'依報價' },
+    { k:'intake',    label:'每頭豬耗料',   unit:'噸/頭',  def:0.3, min:0, max:10,     s:[0.1,0.5,0.01], dp:3, hint:'養至 120 kg 約 300 kg（林雍益，2022）' },
+  ],
+};
+const ADV = {
+  pig:     [ { k:'a', label:'每頭額外節省藥費／醫療成本', unit:'NT$/頭', def:0, min:0, max:100000, s:[0,500,5], dp:2, hint:'以年入保育頭數計，如用藥、疫苗、人工節省' },
+             { k:'b', label:'延遲出欄改善效益',           unit:'NT$/頭', def:0, min:0, max:100000, s:[0,500,5], dp:2, hint:'如縮短出欄天數省下的飼料與欄位成本' } ],
+  broiler: [ { k:'a', label:'每隻額外節省藥費／醫療成本', unit:'NT$/隻', def:0, min:0, max:10000, s:[0,5,0.05], dp:3, hint:'以每批入雛數計' },
+             { k:'b', label:'延遲出欄改善效益',           unit:'NT$/隻', def:0, min:0, max:10000, s:[0,5,0.05], dp:3, hint:'如縮短飼養天數、改善均勻度' } ],
+  layer:   [ { k:'a', label:'每隻額外節省藥費／醫療成本', unit:'NT$/隻/期', def:0, min:0, max:10000, s:[0,10,0.05], dp:3, hint:'以飼養隻數計' },
+             { k:'b', label:'產蛋品質／其他改善效益',     unit:'NT$/隻/期', def:0, min:0, max:10000, s:[0,10,0.05], dp:3, hint:'如破蛋率、蛋重改善' } ],
+};
+const META = {
+  pig:     { name:'豬場',   h1:'豬場 ROI 試算',          desc:'育成率提升 → 年度淨效益',      n:'頭', rate:'育成率', headsL:'上市頭數', netL:'多活一頭淨收入', revL:'每頭售價', revF:'上市體重 × 毛豬價格', costL:'產品總成本', beL:'損益兩平所需多活頭數', scope:'年度' },
+  broiler: { name:'肉雞場', h1:'肉雞場 ROI 試算（每批）', desc:'育成率提升 → 每批淨效益',      n:'隻', rate:'育成率', headsL:'上市隻數', netL:'多活一隻淨收入', revL:'每隻售價', revF:'上市體重 × 毛雞價格', costL:'產品總成本（每批）', beL:'損益兩平所需多活隻數', scope:'每批' },
+  layer:   { name:'蛋雞場', h1:'蛋雞場 ROI 試算（每期）', desc:'存活率提升 → 每飼養期淨效益',  n:'隻', rate:'存活率', headsL:'存活隻數', netL:'多存活一隻淨收入', revL:'多存活一隻蛋收入', revF:'增產蛋量 × 蛋價', costL:'產品總成本（每期）', beL:'損益兩平所需多存活隻數', scope:'每期' },
+};
+const LIVE = ['pig','broiler','layer'];
+const SCEN = [ { name:'保守', u:0.01 }, { name:'中等', u:0.02 }, { name:'樂觀', u:0.03 } ];
+const MATRIX_PRICES = [70, 80, 90, 100, 110];
+
+/* ── 狀態 ── */
+const S = {}, A = {}, ERR = {}, SIM = {};
+function resetMod(m) {
+  S[m] = {}; ERR[m] = {};
+  F[m].forEach(f => S[m][f.k] = f.def);
+  if (ADV[m]) { A[m] = {}; ADV[m].forEach(f => A[m][f.k] = f.def); }
+  if (LIVE.includes(m)) SIM[m] = 20; // 0.1 百分點為單位：20 = +2.0%
+}
+Object.keys(F).forEach(resetMod);
+
+/* ── 格式化（僅在顯示時進行）── */
+const fmtCache = {};
+function nf(maxD, minD = 0) {
+  const key = maxD + '_' + minD;
+  return fmtCache[key] || (fmtCache[key] = new Intl.NumberFormat('zh-TW', { maximumFractionDigits: maxD, minimumFractionDigits: minD }));
+}
+const ok = x => typeof x === 'number' && Number.isFinite(x);
+const isZeroStr = s => /^[0.,\s]*$/.test(s.replace(/[^\d.,]/g, '')) ;
+function num(x, d = 2, minD = 0) { if (!ok(x)) return '—'; const s = nf(d, minD).format(Math.abs(x)); return (x < 0 && !isZeroStr(s) ? '−' : '') + s; }
+function money(x, opt = {}) {
+  if (!ok(x)) return '—';
+  const a = Math.abs(x);
+  let s;
+  if (a >= 1e8) s = nf(2).format(a / 1e8) + ' 億';
+  else s = nf(a >= 1000 ? 0 : 2).format(a);
+  const zero = isZeroStr(s);
+  const sign = zero ? '' : x < 0 ? '−' : (opt.sign && x > 0 ? '+' : '');
+  return sign + 'NT$' + s;
+}
+function wan(x) { // 矩陣精簡格式
+  if (!ok(x)) return '—';
+  const a = Math.abs(x);
+  let s = a >= 1e8 ? nf(2).format(a / 1e8) + '億' : a >= 1e4 ? nf(1).format(a / 1e4) + '萬' : nf(0).format(a);
+  const zero = isZeroStr(s);
+  return (zero ? '' : x < 0 ? '−' : '+') + s;
+}
+function pct(x, d = 1, sign = false) {
+  if (!ok(x)) return 'N/A';
+  const v = x * 100, s = nf(d, d).format(Math.abs(v));
+  const zero = isZeroStr(s);
+  return (zero ? '' : v < 0 ? '−' : sign ? '+' : '') + s + '%';
+}
+const pp = (x, d = 2) => ok(x) ? nf(d, d).format(x * 100) : '—';      // 百分點（不帶 %）
+const heads = x => num(x, 1);
+const cls = x => !ok(x) ? 'mut' : x > 0 ? 'pos' : x < 0 ? 'neg' : '';
+function fmtInput(f, v) { const d = Math.min(6, Math.max(f.dp, Math.max(0, Engine.decs(v)))); return nf(d).format(v); }
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+
+/* ── 輸入解析（支援千分位、全形數字）── */
+function parseNum(str) {
+  let s = String(str).replace(/[０-９．－，]/g, c => c === '．' ? '.' : c === '－' ? '-' : c === '，' ? ',' : String.fromCharCode(c.charCodeAt(0) - 0xFEE0));
+  s = s.replace(/[,\s]/g, '');
+  if (s === '' || s === '-' || s === '.' || s === '-.') return { ok:false, empty: s === '' };
+  if (!/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return { ok:false };
+  const n = Number(s);
+  return Number.isFinite(n) ? { ok:true, n } : { ok:false };
+}
+
+/* ── DOM 建構 ── */
+const main = document.getElementById('main');
+function fieldHTML(m, f, grp) {
+  const id = `${m}-${grp}-${f.k}`;
+  return `<div class="field" data-m="${m}" data-g="${grp}" data-k="${f.k}">
+    <div class="f-top"><label for="${id}">${f.label}</label>
+      <div class="inbox"><input id="${id}" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" aria-describedby="${id}-e"><span class="unit">${f.unit}</span></div></div>
+    <input type="range" min="${f.s[0]}" max="${f.s[1]}" step="${f.s[2]}" aria-label="${f.label}滑桿" tabindex="-1">
+    ${f.hint ? `<div class="f-hint">${f.hint}</div>` : ''}<div class="f-err" id="${id}-e"></div></div>`;
+}
+const row = (k, l, sub, key) => `<div class="row${key ? ' key' : ''}"><div class="l">${l}${sub ? `<small>${sub}</small>` : ''}</div><div class="v" data-o="${k}">—</div></div>`;
+
+function livestockHTML(m) {
+  const M = META[m], isL = m === 'layer';
+  const rows = isL
+    ? row('unitRev', M.revL, '增產蛋量 × 蛋價') + row('extraCost', '多存活一隻追加飼料成本', '增產蛋量 × 料蛋比 × 飼料價格') +
+      row('netPer', M.netL, '蛋收入 − 追加飼料成本', true) + row('totalCost', M.costL, '飼養隻數 × 產品成本') +
+      row('beHeads', M.beL, '產品總成本 ÷ 多存活一隻淨收入') + row('beUplift', '損益兩平所需存活率提升', '(產品總成本 ÷ 淨收入) ÷ 飼養隻數', true)
+    : row('unitRev', M.revL, M.revF) + row('netPer', M.netL, `${M.revL} − 追加成本`, true) +
+      row('totalCost', M.costL, `${m === 'pig' ? '年入保育頭數' : '每批入雛數'} × 產品成本`) +
+      row('beHeads', M.beL, `產品總成本 ÷ ${M.netL}`) + row('beUplift', '損益兩平所需育成率提升', `所需多活${M.n}數 ÷ ${m === 'pig' ? '年入保育頭數' : '每批入雛數'}`, true);
+  return `
+  <div class="page-h"><h1>${M.h1}</h1><p>${M.desc}｜黃金指標：${M.rate}需提升多少才回本</p></div>
+  <div class="hero">
+    <div class="kpi be"><div class="k-label">損益兩平門檻（${M.rate}需提升）</div><div class="k-val" data-o="hBe">—</div><div class="k-sub" data-o="hBeSub"></div></div>
+    <div class="kpi"><div class="k-label">中等情境（+2%）淨效益</div><div class="k-val" data-o="hNet">—</div><div class="k-sub" data-o="hNetSub"></div></div>
+    <div class="kpi"><div class="k-label">中等情境 ROI</div><div class="k-val" data-o="hRoi">—</div><div class="k-sub" data-o="hRoiSub"></div></div>
+  </div>
+  <div class="present-params" data-o="params"></div>
+  <div class="alerts" data-o="alerts"></div>
+  <div class="layout">
+    <div class="col-in">
+      <div class="card"><div class="card-h"><h2>輸入參數</h2><span class="tag">示範值・請替換為客戶數據</span></div>
+        <div class="fields">${F[m].map(f => fieldHTML(m, f, 'in')).join('')}</div>
+        <div class="btn-row"><button class="btn ghost" data-act="reset" data-m="${m}">重設為示範值</button><button class="btn primary" data-act="copy" data-m="${m}">複製試算摘要</button></div>
+      </div>
+    </div>
+    <div class="col-out">
+      <div class="card"><div class="card-h"><h2>單位經濟與損益兩平</h2></div><div class="rows">${rows}</div></div>
+      <div class="card"><div class="card-h"><h2>情境試算</h2><span class="hint">${M.rate}提升 +1／+2／+3 個百分點</span></div><div class="scen-grid" data-o="scen"></div></div>
+      <div class="card"><div class="card-h"><h2>自訂提升模擬</h2><span class="hint">拖曳滑桿或按 −／+，即時看任意幅度</span></div>
+        <div class="sim-top">
+          <button class="step" data-sim="-1" data-m="${m}" aria-label="減少 0.1 個百分點">−</button>
+          <div class="sim-read"><b data-o="simVal">+2.0</b><small>${M.rate}提升（個百分點）</small></div>
+          <button class="step" data-sim="1" data-m="${m}" aria-label="增加 0.1 個百分點">+</button>
+        </div>
+        <div class="sim-track"><div class="be-mark" data-o="beMark" hidden><span>回本線</span></div>
+          <input type="range" class="sim-range" data-m="${m}" min="0" max="50" step="1" value="20" aria-label="自訂${M.rate}提升幅度"></div>
+        <div class="sim-scale"><span>0%</span><span>1%</span><span>2%</span><span>3%</span><span>4%</span><span>5%</span></div>
+        <div class="sim-out">
+          <div class="tile"><div class="tl">新${M.rate}</div><div class="tv" data-o="sRate">—</div></div>
+          <div class="tile"><div class="tl">增加${M.headsL}</div><div class="tv" data-o="sHeads">—</div></div>
+          <div class="tile"><div class="tl">淨效益</div><div class="tv" data-o="sNet">—</div></div>
+          <div class="tile"><div class="tl">ROI</div><div class="tv" data-o="sRoi">—</div></div>
+        </div>
+        <div class="sim-warn" data-o="simWarn"></div>
+      </div>
+      ${m === 'pig' ? `<div class="card"><div class="card-h"><h2>敏感度矩陣：毛豬價格 × 育成率提升</h2></div>
+        <p class="hint" style="margin:-6px 0 8px">儲存格為淨效益（NT$），其他參數沿用左側輸入；豬價波動時，一眼看出仍否回本。</p>
+        <div class="tbl-wrap"><table class="matrix" data-o="matrix"></table></div>
+        <div class="legend"><span class="lp">正效益（越深越高）</span><span class="ln">負效益</span></div></div>` : ''}
+      <details class="card adv" data-m="${m}">
+        <summary><div><h2 style="display:inline">隱性成本與進階效益（選填）</h2><span class="adv-on" data-o="advOn" hidden>已啟用</span>
+          <p class="sub">預設不計入，維持保守估計；結果與保守基準分開顯示</p></div><span class="chev"></span></summary>
+        <div class="adv-body"><div class="fields">${ADV[m].map(f => fieldHTML(m, f, 'adv')).join('')}</div>
+          <div class="cmp" data-o="cmp"></div><div class="cmp-note" data-o="cmpNote"></div></div>
+      </details>
+    </div>
+  </div>`;
+}
+
+function feedHTML() {
+  return `
+  <div class="page-h"><h1>飼料廠換算</h1><p>每噸添加成本 → 每頭成本 → 回收門檻｜配方人員向場長說明添加價值</p></div>
+  <div class="hero">
+    <div class="kpi be"><div class="k-label">每頭豬添加成本</div><div class="k-val" data-o="hBe">—</div><div class="k-sub" data-o="hBeSub"></div></div>
+    <div class="kpi"><div class="k-label">回本門檻</div><div class="k-val" data-o="hNet">—</div><div class="k-sub" data-o="hNetSub"></div></div>
+    <div class="kpi"><div class="k-label">損益兩平育成率提升</div><div class="k-val" data-o="hRoi">—</div><div class="k-sub" data-o="hRoiSub"></div></div>
+  </div>
+  <div class="present-params" data-o="params"></div>
+  <div class="alerts" data-o="alerts"></div>
+  <div class="layout">
+    <div class="col-in">
+      <div class="card"><div class="card-h"><h2>輸入參數</h2><span class="tag">示範值</span></div>
+        <div class="fields">${F.feed.map(f => fieldHTML('feed', f, 'in')).join('')}</div>
+        <div class="btn-row"><button class="btn ghost" data-act="reset" data-m="feed">重設為示範值</button><button class="btn primary" data-act="copy" data-m="feed">複製試算摘要</button></div>
+      </div>
+    </div>
+    <div class="col-out feed-out">
+      <div class="card"><div class="card-h"><h2>換算結果</h2></div><div class="rows">
+        ${row('perTon', '每噸飼料增加成本', '建議添加量 × 產品單價')}
+        ${row('perHead', '每頭豬添加成本', '每噸增加成本 × 每頭豬耗料', true)}
+        <div class="row"><div class="l">多活一頭淨收入<small>連動豬場：<span data-o="pigRef"></span> <button class="link-btn" data-go="pig">前往調整 ›</button></small></div><div class="v" data-o="netPer">—</div></div>
+        ${row('everyN', '每多少頭需多活 1 頭才打平', '多活一頭淨收入 ÷ 每頭豬添加成本')}
+        ${row('beUplift', '損益兩平所需育成率提升', '每頭豬添加成本 ÷ 多活一頭淨收入', true)}
+      </div></div>
+      <div class="card apply-card"><div class="card-h"><h2>套用至豬場試算</h2></div>
+        <p data-o="applyTxt"></p>
+        <button class="btn primary block" data-act="apply">一鍵套用此成本至豬場試算</button></div>
+    </div>
+  </div>`;
+}
+
+main.innerHTML = LIVE.map(m => `<section class="page" id="p-${m}" role="tabpanel">${livestockHTML(m)}</section>`).join('') +
+                 `<section class="page" id="p-feed" role="tabpanel">${feedHTML()}</section>`;
+
+const page = m => document.getElementById('p-' + m);
+const out = (m, k) => page(m).querySelector(`[data-o="${k}"]`);
+function set(m, k, txt, c) { const el = out(m, k); if (!el) return; el.textContent = txt; if (c !== undefined) { el.classList.remove('pos','neg','mut'); if (c) el.classList.add(c); } }
+const fieldsOf = (m, g) => (g === 'adv' ? ADV[m] : F[m]);
+const store = (m, g) => (g === 'adv' ? A[m] : S[m]);
+
+/* ── 欄位同步 ── */
+function sliderFill(r) {
+  const min = +r.min, max = +r.max, v = Math.min(max, Math.max(min, +r.value));
+  r.style.setProperty('--p', (max > min ? (v - min) / (max - min) * 100 : 0) + '%');
+}
+function syncField(el, f, val, writeText) {
+  const r = el.querySelector('input[type=range]');
+  r.value = Math.min(+r.max, Math.max(+r.min, val));
+  sliderFill(r);
+  if (writeText) el.querySelector('input[type=text]').value = fmtInput(f, val);
+}
+function setErr(el, m, k, msg) {
+  el.classList.toggle('bad', !!msg);
+  el.querySelector('.f-err').textContent = msg || '';
+  ERR[m][k] = msg || '';
+}
+function loadFields(m) {
+  page(m).querySelectorAll('.field').forEach(el => {
+    const g = el.dataset.g, f = fieldsOf(m, g).find(x => x.k === el.dataset.k);
+    syncField(el, f, store(m, g)[f.k], true);
+    setErr(el, m, (g === 'adv' ? 'adv_' : '') + f.k, '');
+  });
+}
+function onText(el, commit) {
+  const m = el.dataset.m, g = el.dataset.g, f = fieldsOf(m, g).find(x => x.k === el.dataset.k);
+  const ek = (g === 'adv' ? 'adv_' : '') + f.k;
+  const inp = el.querySelector('input[type=text]');
+  const p = parseNum(inp.value);
+  let v, msg = '';
+  if (!p.ok) { v = 0; msg = p.empty ? '尚未輸入，暫以 0 計算' : '請輸入有效數字，暫以 0 計算'; }
+  else if (p.n < f.min) { v = f.min; msg = `不可為負數，已以 ${fmtInput(f, f.min)} 計算`; }
+  else if (p.n > f.max) { v = f.max; msg = f.pct ? '比率不可超過 100%，已以 100% 計算' : `超過上限 ${fmtInput(f, f.max)}，已以上限計算`; }
+  else v = p.n;
+  store(m, g)[f.k] = v;
+  syncField(el, f, v, commit);
+  if (commit && msg && p.ok) msg = '已自動修正為 ' + fmtInput(f, v) + ' ' + f.unit;
+  setErr(el, m, ek, msg);
+  recalc();
+}
+function onRange(el) {
+  const m = el.dataset.m, g = el.dataset.g, f = fieldsOf(m, g).find(x => x.k === el.dataset.k);
+  const r = el.querySelector('input[type=range]');
+  const sd = Math.max(0, Engine.decs(f.s[2]));
+  const v = Number((+r.value).toFixed(sd)); // 去除 0.30000000000000004 類浮點雜訊
+  store(m, g)[f.k] = v;
+  syncField(el, f, v, true);
+  setErr(el, m, (g === 'adv' ? 'adv_' : '') + f.k, '');
+  recalc();
+}
+main.addEventListener('input', e => {
+  const el = e.target.closest('.field');
+  if (el) return e.target.type === 'range' ? onRange(el) : onText(el, false);
+  if (e.target.classList.contains('sim-range')) { SIM[e.target.dataset.m] = +e.target.value; recalc(); }
+});
+main.addEventListener('change', e => { const el = e.target.closest('.field'); if (el && e.target.type === 'text') onText(el, true); });
+main.addEventListener('focusin', e => { if (e.target.type === 'text') setTimeout(() => { try { e.target.select(); } catch (_) {} }, 0); });
+main.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.type === 'text') e.target.blur(); });
+
+/* ── 計算 + 渲染 ── */
+function paramsChips(m) {
+  const list = (m === 'feed' ? F.feed : F[m]).map(f => {
+    const v = S[m][f.k];
+    return `<span class="pp">${esc(f.label)} <b>${fmtInput(f, v)}</b> ${esc(f.unit)}</span>`;
+  });
+  return list.join('');
+}
+function alertHTML(list) { return list.map(([t, msg]) => `<div class="alert ${t}"><i>${t === 'info' ? 'i' : '!'}</i><div>${msg}</div></div>`).join(''); }
+
+const R = {}; // 最近一次結果（供摘要使用）
+
+function renderLive(m) {
+  const M = META[m], v = S[m];
+  const r = Engine.livestock(m, v, A[m]);
+  R[m] = r;
+  const n = M.n;
+
+  // 單位經濟
+  set(m, 'unitRev', money(r.unitRev));
+  if (m === 'layer') set(m, 'extraCost', money(r.extraCost));
+  set(m, 'netPer', money(r.netPer), cls(r.netPer));
+  set(m, 'totalCost', money(r.totalCost));
+  set(m, 'beHeads', r.canRecover ? `${heads(r.beHeads)} ${n}` : '無法回本', r.canRecover ? '' : 'neg');
+  set(m, 'beUplift', r.beUplift != null ? `+${pp(r.beUplift)} 個百分點` : r.canRecover ? 'N/A' : '無法回本', r.canRecover ? '' : 'neg');
+
+  // 警示
+  const al = [];
+  if (!r.canRecover) al.push(['err', m === 'layer'
+    ? `多存活一隻的蛋收入（${money(r.unitRev)}）≤ 追加飼料成本（${money(r.extraCost)}），多存活不會增加收入，任何提升幅度都無法回本。請確認蛋價、料蛋比與飼料價格。`
+    : `${M.revL}（${money(r.unitRev)}）≤ 追加成本（${money(r.extraCost)}），多活一${n}不會增加收入，任何提升幅度都無法回本。請確認價格與成本。`]);
+  if (r.heads === 0) al.push(['warn', `${m === 'pig' ? '年入保育頭數' : m === 'broiler' ? '每批入雛數' : '飼養隻數'}為 0：無法計算${M.rate}比例與情境效益。`]);
+  if (r.totalCost === 0 && r.heads > 0) al.push(['info', '產品成本為 0：無投入即無回本門檻，ROI 不適用（N/A）。']);
+  if (r.beUplift != null && r.beUplift > r.headroom + 1e-12)
+    al.push(['warn', `損益兩平需提升 ${pp(r.beUplift)} 個百分點，但基準${M.rate}已 ${num(v.rate, 2)}%，最多只能再提升 ${pp(Math.max(0, r.headroom))} 個百分點——此條件下無法回本。`]);
+  if (Object.values(ERR[m]).some(Boolean)) al.push(['info', '部分欄位已自動修正（橘色標示），請確認輸入。']);
+  out(m, 'alerts').innerHTML = alertHTML(al);
+
+  // 情境卡
+  const sc = SCEN.map(s => ({ ...s, x: r.scen(s.u) }));
+  out(m, 'scen').innerHTML = sc.map((s, i) => {
+    const x = s.x, up = `+${num(s.u * 100, 1)}%`;
+    if (x.over) return `<div class="scen over"><div class="s-head"><span class="s-name">${s.name}</span><span class="s-up">${up}</span></div>
+      <div class="s-over">基準 ${num(v.rate, 2)}% ${up} = ${pct(x.newRate, 2)}，超過 100%，此情境不成立。</div></div>`;
+    return `<div class="scen${i === 1 ? ' mid' : ''}"><div class="s-head"><span class="s-name">${s.name}</span><span class="s-up">${up}</span></div>
+      <div class="s-netl">淨效益</div><div class="s-net ${cls(x.net)}">${money(x.net, { sign:true })}</div>
+      <span class="s-roi ${x.roi == null ? 'mut' : cls(x.roi)}">ROI ${x.roi == null ? 'N/A' : pct(x.roi, 1, true)}</span>
+      <div class="s-list">
+        <div><span>新${M.rate}</span><b>${pct(x.newRate, 2)}</b></div>
+        <div><span>增加${M.headsL}</span><b>${heads(x.addHeads)} ${n}</b></div>
+        <div><span>增加淨收入</span><b>${money(x.addNet)}</b></div>
+        <div><span>產品總成本</span><b>${money(x.totalCost)}</b></div>
+      </div></div>`;
+  }).join('');
+
+  // Hero
+  const mid = sc[1].x;
+  if (!r.canRecover) { set(m, 'hBe', '無法回本', 'neg'); set(m, 'hBeSub', '每頭售價 ≤ 追加成本'.replace('頭', n)); }
+  else if (r.heads === 0) { set(m, 'hBe', '—', 'mut'); set(m, 'hBeSub', '請輸入頭數'.replace('頭', n)); }
+  else if (r.totalCost === 0) { set(m, 'hBe', '+0.00 個百分點', 'pos'); set(m, 'hBeSub', '產品成本為 0，無需提升'); }
+  else {
+    const over = r.beUplift > r.headroom + 1e-12;
+    set(m, 'hBe', `+${pp(r.beUplift)} 個百分點`, over ? 'neg' : '');
+    set(m, 'hBeSub', `需多活 ${heads(r.beHeads)} ${n}（實務約 ${num(Math.ceil(r.beHeads - 1e-9), 0)} ${n}）${over ? '・超過可提升空間' : ''}`);
+  }
+  if (mid.over) { set(m, 'hNet', '情境不成立', 'mut'); set(m, 'hNetSub', `基準 + 2% 超過 100%`); set(m, 'hRoi', '—', 'mut'); set(m, 'hRoiSub', ''); }
+  else {
+    set(m, 'hNet', money(mid.net, { sign:true }), cls(mid.net));
+    set(m, 'hNetSub', r.advTotal > 0 ? `含進階調整：${money(mid.advNet, { sign:true })}` : `增加${M.headsL} ${heads(mid.addHeads)} ${n}・${M.scope}保守估計`);
+    set(m, 'hRoi', mid.roi == null ? 'N/A' : pct(mid.roi, 1, true), mid.roi == null ? 'mut' : cls(mid.roi));
+    set(m, 'hRoiSub', mid.roi == null ? '產品成本為 0' : r.advTotal > 0 ? `含進階調整：${pct(mid.advRoi, 1, true)}` : (1 + mid.roi >= 0 ? `每投入 NT$1 回收 NT$${num(1 + mid.roi, 2)}` : '增加收入不足以覆蓋產品成本'));
+  }
+  out(m, 'params').innerHTML = paramsChips(m);
+
+  // 自訂模擬器
+  const t = SIM[m], u = t / 1000;
+  const rg = page(m).querySelector('.sim-range');
+  if (+rg.value !== t) rg.value = t;
+  sliderFill(rg);
+  set(m, 'simVal', `+${num(t / 10, 1, 1)}`);
+  const x = r.scen(u);
+  const mk = out(m, 'beMark');
+  if (r.beUplift != null && r.beUplift <= 0.05 + 1e-12) { mk.hidden = false; mk.style.setProperty('--bp', r.beUplift / 0.05); }
+  else mk.hidden = true;
+  if (x.over) {
+    ['sRate','sHeads','sNet','sRoi'].forEach(k => set(m, k, '—', 'mut'));
+    out(m, 'simWarn').innerHTML = alertHTML([['warn', `基準 ${num(v.rate, 2)}% + ${num(t / 10, 1, 1)} 個百分點 = ${pct(x.newRate, 2)}，超過 100%。請調低提升幅度。`]]);
+  } else {
+    set(m, 'sRate', pct(x.newRate, 2), '');
+    set(m, 'sHeads', `${heads(x.addHeads)} ${n}`, '');
+    set(m, 'sNet', money(x.net, { sign:true }), cls(x.net));
+    set(m, 'sRoi', x.roi == null ? 'N/A' : pct(x.roi, 1, true), x.roi == null ? 'mut' : cls(x.roi));
+    const note = r.beUplift == null ? '' : u + 1e-12 >= r.beUplift
+      ? `<div class="alert info" style="margin-top:0"><i>i</i><div>此幅度已超過損益兩平（+${pp(r.beUplift)} 個百分點）。${r.advTotal > 0 ? `含進階調整淨效益：${money(x.advNet, { sign:true })}` : ''}</div></div>`
+      : `<div class="alert warn" style="margin-top:0"><i>!</i><div>尚未回本：還差 ${pp(r.beUplift - u)} 個百分點（約 ${heads(r.beHeads - x.addHeads)} ${n}）。${r.advTotal > 0 ? `含進階調整淨效益：${money(x.advNet, { sign:true })}` : ''}</div></div>`;
+    out(m, 'simWarn').innerHTML = note;
+  }
+  R[m].sim = x;
+
+  // 敏感度矩陣（豬場）
+  if (m === 'pig') {
+    const prices = MATRIX_PRICES.slice();
+    if (!prices.some(p => Math.abs(p - v.price) < 1e-9)) { prices.push(v.price); prices.sort((a, b) => a - b); }
+    const ups = [0.01, 0.02, 0.03];
+    const cells = prices.map(p => ups.map(u2 => r.sens(p, u2)));
+    const maxAbs = Math.max(1, ...cells.flat().filter(ok).map(Math.abs));
+    out(m, 'matrix').innerHTML = `<thead><tr><th class="rh">毛豬價格</th>${ups.map(u2 => `<th>+${u2 * 100}%</th>`).join('')}</tr></thead><tbody>` +
+      prices.map((p, i) => {
+        const cur = Math.abs(p - v.price) < 1e-9;
+        return `<tr class="${cur ? 'cur' : ''}"><th class="rh">${num(p, 2)}<span class="mut" style="font-weight:400"> /kg</span>${cur ? '<span class="cur-tag">目前</span>' : ''}</th>` +
+          cells[i].map((c, j) => {
+            const over = ups[j] + r.base > 1 + 1e-12;
+            if (over) return `<td style="background:var(--fill);color:var(--text3)" title="基準+提升超過100%">—</td>`;
+            const a = 0.08 + 0.32 * Math.min(1, Math.abs(c) / maxAbs);
+            const bg = c > 0 ? `rgba(52,199,89,${a.toFixed(3)})` : c < 0 ? `rgba(255,59,48,${(a * 0.85).toFixed(3)})` : 'var(--fill)';
+            const col = c > 0 ? '#145C2A' : c < 0 ? '#8E1B12' : 'var(--text2)';
+            return `<td style="background:${bg};color:${col}" title="${money(c, { sign:true })}">${wan(c)}</td>`;
+          }).join('') + '</tr>';
+      }).join('') + '</tbody>';
+  }
+
+  // 進階效益比較
+  const advOn = r.advTotal > 0;
+  out(m, 'advOn').hidden = !advOn;
+  const cmpRows = [...SCEN.map(s => ({ name: `${s.name} +${s.u * 100}%`, x: r.scen(s.u) })), { name: `自訂 +${num(t / 10, 1, 1)}%`, x }];
+  out(m, 'cmp').innerHTML = `<div class="cmp-h"><div>情境</div><div>保守基準效益</div><div>含進階調整效益</div></div>` +
+    cmpRows.map(c => c.x.over
+      ? `<div class="cmp-r"><div>${c.name}</div><div class="mut">超過 100%</div><div class="mut">—</div></div>`
+      : `<div class="cmp-r"><div>${c.name}</div><div><b class="${cls(c.x.net)}">${money(c.x.net, { sign:true })}</b><small>ROI ${c.x.roi == null ? 'N/A' : pct(c.x.roi, 1, true)}</small></div>
+         <div><b class="${cls(c.x.advNet)}">${money(c.x.advNet, { sign:true })}</b><small>ROI ${c.x.advRoi == null ? 'N/A' : pct(c.x.advRoi, 1, true)}</small></div></div>`).join('');
+  out(m, 'cmpNote').innerHTML = advOn
+    ? `進階調整合計 <b>${money(r.advTotal)}</b>（${num(r.heads, 0)} ${n} × 每${n} ${money(r.advPer)}）。含進階調整後損益兩平：${r.advBeUplift == null ? '無法回本' : `需提升 <b>${pp(r.advBeUplift)}</b> 個百分點（多活 ${heads(r.advBeHeads)} ${n}）`}。`
+    : '目前未輸入進階項目，「含進階調整效益」與保守基準相同。';
+}
+
+function renderFeed() {
+  const m = 'feed', v = S.feed, pig = R.pig;
+  const r = Engine.feed(v, pig.netPer);
+  R.feed = r;
+  set(m, 'perTon', `${money(r.perTon)} /噸`);
+  set(m, 'perHead', `${money(r.perHead)} /頭`);
+  set(m, 'netPer', money(r.netPer), cls(r.netPer));
+  set(m, 'pigRef', `${num(S.pig.weight, 2)} kg × NT$${num(S.pig.price, 2)} − NT$${num(S.pig.extra, 2)}`);
+  set(m, 'everyN', r.everyN != null ? `每 ${num(r.everyN, 1)} 頭` : r.ok ? 'N/A' : '無法回本', r.ok ? '' : 'neg');
+  set(m, 'beUplift', r.beUplift != null ? `+${pp(r.beUplift)} 個百分點` : '無法回本', r.ok ? '' : 'neg');
+
+  set(m, 'hBe', money(r.perHead), '');
+  set(m, 'hBeSub', `每噸 ${money(r.perTon)} × ${num(v.intake, 3)} 噸/頭`);
+  if (!r.ok) { set(m, 'hNet', '無法回本', 'neg'); set(m, 'hNetSub', '豬場多活一頭淨收入 ≤ 0'); set(m, 'hRoi', '無法回本', 'neg'); set(m, 'hRoiSub', ''); }
+  else if (r.perHead === 0) { set(m, 'hNet', 'N/A', 'mut'); set(m, 'hNetSub', '添加成本為 0'); set(m, 'hRoi', '+0.00 個百分點', 'pos'); set(m, 'hRoiSub', '無添加成本'); }
+  else {
+    set(m, 'hNet', `每 ${num(r.everyN, 1)} 頭多活 1 頭`, '');
+    set(m, 'hNetSub', '即可打平添加成本');
+    set(m, 'hRoi', `+${pp(r.beUplift)} 個百分點`, '');
+    set(m, 'hRoiSub', `多活一頭淨收入 ${money(r.netPer)}`);
+  }
+  const al = [];
+  if (!r.ok) al.push(['err', `豬場「多活一頭淨收入」為 ${money(r.netPer)}（每頭售價 ≤ 追加成本），添加成本無法由育成率提升回收。請先到豬場分頁確認價格。`]);
+  if (r.perHead === 0) al.push(['info', '每頭豬添加成本為 0：請確認添加量與產品單價。']);
+  if (Object.values(ERR.feed).some(Boolean)) al.push(['info', '部分欄位已自動修正（橘色標示），請確認輸入。']);
+  out(m, 'alerts').innerHTML = alertHTML(al);
+  out(m, 'params').innerHTML = paramsChips(m);
+  const same = Math.abs(r.perHead - S.pig.cost) < 1e-9;
+  set(m, 'applyTxt', same
+    ? `豬場目前的產品成本已是 ${money(r.perHead)}/頭，與此換算一致。`
+    : `將豬場「產品成本」由 ${money(S.pig.cost)}/頭 更新為 ${money(r.perHead)}/頭，並切換到豬場分頁查看回本門檻。`);
+  page(m).querySelector('[data-act="apply"]').disabled = r.perHead > F.pig.find(f => f.k === 'cost').max;
+}
+
+function recalc() { LIVE.forEach(renderLive); renderFeed(); }
+
+/* ── 摘要文字（貼到 LINE）── */
+function summary(m) {
+  const lines = [], L = s => lines.push(s);
+  const dt = new Date(), d = `${dt.getFullYear()}/${dt.getMonth() + 1}/${dt.getDate()}`;
+  if (m === 'feed') {
+    const r = R.feed;
+    L(`【畜牧防線 ROI 試算｜飼料廠換算】${d}`);
+    L('▍輸入'); F.feed.forEach(f => L(`・${f.label}：${fmtInput(f, S.feed[f.k])} ${f.unit}`));
+    L('▍換算結果');
+    L(`・每噸飼料增加成本：${money(r.perTon)}`);
+    L(`・每頭豬添加成本：${money(r.perHead)}`);
+    L(`・多活一頭淨收入（豬場）：${money(r.netPer)}`);
+    L(`・回本門檻：${r.everyN != null ? `每 ${num(r.everyN, 1)} 頭需多活 1 頭` : r.ok ? 'N/A' : '無法回本'}`);
+    L(`・損益兩平育成率提升：${r.beUplift != null ? `+${pp(r.beUplift)} 個百分點` : '無法回本'}`);
+  } else {
+    const M = META[m], r = R[m], n = M.n;
+    L(`【畜牧防線 ROI 試算｜${M.name}】${d}`);
+    L('▍輸入'); F[m].forEach(f => L(`・${f.label}：${fmtInput(f, S[m][f.k])} ${f.unit}`));
+    L('▍關鍵結果');
+    L(`・${M.revL}：${money(r.unitRev)}`);
+    if (m === 'layer') L(`・追加飼料成本：${money(r.extraCost)}`);
+    L(`・${M.netL}：${money(r.netPer)}`);
+    L(`・${M.costL}：${money(r.totalCost)}`);
+    L(r.canRecover
+      ? `・損益兩平：${M.rate}提升 ${r.beUplift != null ? `+${pp(r.beUplift)} 個百分點` : 'N/A'}（多活 ${heads(r.beHeads)} ${n}）`
+      : '・損益兩平：無法回本（售價 ≤ 追加成本）');
+    L(`▍情境（${M.rate}提升）`);
+    const all = [...SCEN.map(s => [`${s.name} +${s.u * 100}%`, r.scen(s.u)]), [`自訂 +${num(SIM[m] / 10, 1, 1)}%`, r.sim]];
+    all.forEach(([nm, x]) => L(x.over ? `・${nm}：超過 100%，不成立`
+      : `・${nm}：多 ${heads(x.addHeads)} ${n}｜淨效益 ${money(x.net, { sign:true })}｜ROI ${x.roi == null ? 'N/A' : pct(x.roi, 1, true)}`));
+    if (r.advTotal > 0) {
+      L('▍含進階調整（選填，另計）');
+      ADV[m].forEach(f => A[m][f.k] > 0 && L(`・${f.label}：${fmtInput(f, A[m][f.k])} ${f.unit}`));
+      all.forEach(([nm, x]) => !x.over && L(`・${nm}：淨效益 ${money(x.advNet, { sign:true })}｜ROI ${x.advRoi == null ? 'N/A' : pct(x.advRoi, 1, true)}`));
+    }
+  }
+  L('※ 示範計算邏輯，實際效益受現場管理、疾病與價格波動影響；保守估計，未納入延遲出欄、欄位利用率、用藥、疫苗與人工等隱性成本。');
+  return lines.join('\n');
+}
+async function copyText(t) {
+  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(t); return true; } } catch (_) {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, t.length);
+    const okk = document.execCommand('copy'); ta.remove(); return okk;
+  } catch (_) { return false; }
+}
+
+/* ── Toast ── */
+let tt;
+function toast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 2200); }
+
+/* ── 分頁 ── */
+const TABS = ['pig','broiler','layer','feed'];
+let cur = 'pig';
+function go(tab, scroll = true) {
+  if (!TABS.includes(tab)) tab = 'pig';
+  cur = tab;
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
+  document.getElementById('segInd').style.transform = `translateX(${TABS.indexOf(tab) * 100}%)`;
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === 'p-' + tab));
+  try { history.replaceState(null, '', '#' + tab); } catch (_) {}
+  if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(b.dataset.tab); });
+document.querySelector('.seg').addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const i = (TABS.indexOf(cur) + (e.key === 'ArrowRight' ? 1 : 3)) % 4; go(TABS[i]);
+  document.querySelector(`.seg button[data-tab="${TABS[i]}"]`).focus();
+});
+
+/* ── 按鈕 ── */
+main.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.go) return go(b.dataset.go);
+  if (b.dataset.sim) {
+    const m = b.dataset.m; SIM[m] = Math.min(50, Math.max(0, SIM[m] + +b.dataset.sim)); recalc(); return;
+  }
+  const act = b.dataset.act;
+  if (act === 'reset') {
+    const m = b.dataset.m; resetMod(m); loadFields(m); recalc(); toast(`已重設${m === 'feed' ? '飼料廠換算' : META[m].name}為示範值`);
+  } else if (act === 'copy') {
+    const okk = await copyText(summary(b.dataset.m));
+    toast(okk ? '已複製試算摘要，可直接貼到 LINE' : '複製失敗，請手動選取文字');
+  } else if (act === 'apply') {
+    const v = R.feed.perHead;
+    S.pig.cost = v;
+    const el = page('pig').querySelector('.field[data-g="in"][data-k="cost"]');
+    syncField(el, F.pig.find(f => f.k === 'cost'), v, true);
+    setErr(el, 'pig', 'cost', '');
+    recalc(); go('pig');
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+    toast(`已將豬場產品成本設為 ${money(v)}/頭`);
+  }
+});
+
+/* ── 簡報模式 ── */
+const pb = document.getElementById('presentBtn');
+pb.addEventListener('click', () => {
+  const on = !document.body.classList.contains('present');
+  document.body.classList.toggle('present', on);
+  pb.setAttribute('aria-checked', on);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  toast(on ? '已進入簡報模式：輸入已收合，核心 KPI 放大' : '已回到編輯模式');
+});
+
+/* ── 初始化 ── */
+TABS.forEach(loadFields);
+recalc();
+go((location.hash || '').slice(1) || 'pig', false);
+})();
+</script>
+</body>
+</html>
