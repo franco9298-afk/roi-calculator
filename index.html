@@ -276,8 +276,16 @@ body.present .feed-out .row .v{font-size:20px}
   <div class="disc">
     <b>試算說明</b>：預設值為示範計算邏輯（非實測、非產品試驗結果），實際效益受現場管理、疾病與價格波動影響。本試算採保守估計，未納入延遲出欄、欄位利用率、用藥、疫苗與人工等隱性成本；如需納入，請使用各模組的「隱性成本與進階效益（選填）」，結果會與保守基準分開顯示。
     <ol>
-      <li>飼料費約占肉豬總生產費用 62%（民國 108 年一貫場記帳農戶）：公平交易委員會（2020）。<a href="https://www.ftc.gov.tw/upload/selfanalysis/10902.pdf" target="_blank" rel="noopener">ftc.gov.tw/upload/selfanalysis/10902.pdf</a></li>
-      <li>一頭豬養到 120 公斤約吃 300 公斤飼料：林雍益（2022），國立臺灣大學碩士論文。<a href="https://tdr.lib.ntu.edu.tw/bitstream/123456789/86081/1/ntu-110-2.pdf" target="_blank" rel="noopener">tdr.lib.ntu.edu.tw/…/ntu-110-2.pdf</a></li>
+      <li>上市體重：113 年平均每頭屠宰活體重 126.9 公斤。農業部《113 年農業統計年報》。<a href="https://kmweb.moa.gov.tw/subject/subject.php?id=61161" target="_blank" rel="noopener">kmweb.moa.gov.tw</a></li>
+      <li>肉豬生產費用：112 年每頭總計 NT$9,804（飼料費 6,159）、主產物 127 kg、均價 NT$88.44/kg；白肉雞、雞蛋同表。中央畜產會《112 年臺灣主要畜禽產品生產費用與收益分析》。<a href="https://kmweb.moa.gov.tw/subject/subject.php?id=58146" target="_blank" rel="noopener">kmweb.moa.gov.tw</a></li>
+      <li>育成率：畜試所 112 年輔導 74 場，育成率平均 84.87%，PSY 19.9、MSY 16.3 頭。農業部施政成果。<a href="https://www.moa.gov.tw/ws.php?id=2515831" target="_blank" rel="noopener">moa.gov.tw</a></li>
+      <li>豬價：115 年 6 月以來毛豬批發價每公斤約百元高檔震盪。自由時報（2026/11/14）。<a href="https://ec.ltn.com.tw/article/breakingnews/5640381" target="_blank" rel="noopener">ltn.com.tw</a></li>
+      <li>飼料價格：每天約 2 公斤飼料約 NT$30（約 NT$15/kg）。聯合新聞網（2026/7）引桃園市養豬協會。<a href="https://udn.com/news/story/7266/9655558" target="_blank" rel="noopener">udn.com</a></li>
+      <li>白肉雞、雞蛋產地價格：113 年分別為 NT$57.16、52.18/kg。農業部《113 年農業統計年報》。<a href="https://kmweb.moa.gov.tw/subject/subject.php?id=61160" target="_blank" rel="noopener">kmweb.moa.gov.tw</a></li>
+      <li>飼料費約占肉豬總生產費用 62%：公平交易委員會（2020）。<a href="https://www.ftc.gov.tw/upload/selfanalysis/10902.pdf" target="_blank" rel="noopener">ftc.gov.tw</a></li>
+      <li>一頭豬養到 120 公斤約吃 300 公斤飼料：林雍益（2022），國立臺灣大學碩士論文。<a href="https://tdr.lib.ntu.edu.tw/bitstream/123456789/86081/1/ntu-110-2.pdf" target="_blank" rel="noopener">tdr.lib.ntu.edu.tw</a></li>
+    </ol>
+    <div style="margin-top:8px">「多活一頭追加成本」與蛋雞「每多存活一隻增產蛋量」無官方統計，為依上述資料推估，請以客戶場內紀錄替換。</div>
     </ol>
   </div>
 </footer>
@@ -386,33 +394,33 @@ const Engine = (() => {
 const F = {
   pig: [
     { k:'heads',  label:'年入保育頭數',     unit:'頭',      def:10000, min:0, max:10000000, s:[0,50000,100],   dp:0 },
-    { k:'rate',   label:'基準育成率',       unit:'%',       def:92,    min:0, max:100,      s:[50,100,0.1],    dp:2, hint:'保育至上市', pct:true },
-    { k:'weight', label:'上市體重',         unit:'kg',      def:120,   min:0, max:1000,     s:[60,180,1],      dp:2 },
-    { k:'price',  label:'毛豬價格',         unit:'NT$/kg',  def:90,    min:0, max:100000,   s:[40,150,0.5],    dp:2, hint:'請填當期拍賣價' },
-    { k:'extra',  label:'多活一頭追加成本', unit:'NT$/頭',  def:4500,  min:0, max:1000000,  s:[0,12000,50],    dp:2, hint:'主要為後續飼料，依死亡時間點調整' },
-    { k:'cost',   label:'產品成本',         unit:'NT$/頭',  def:60,    min:0, max:100000,   s:[0,300,1],       dp:4, hint:'可由「飼料廠換算」一鍵帶入' },
+    { k:'rate',   label:'基準育成率',       unit:'%',       def:85,    min:0, max:100,      s:[50,100,0.1],    dp:2, hint:'保育至上市；畜試所輔導場約 82–87%', pct:true },
+    { k:'weight', label:'上市體重',         unit:'kg',      def:127,   min:0, max:1000,     s:[60,180,1],      dp:2, hint:'113 年全國平均屠宰活體重 126.9 kg' },
+    { k:'price',  label:'毛豬價格',         unit:'NT$/kg',  def:100,   min:0, max:100000,   s:[40,150,0.5],    dp:2, hint:'115 年下半年約百元；112 年均價 89.6，請填當期拍賣價' },
+    { k:'extra',  label:'多活一頭追加成本', unit:'NT$/頭',  def:5000,  min:0, max:1000000,  s:[0,12000,50],    dp:2, hint:'約 300 kg 後續飼料 × NT$15 + 醫藥等變動成本約 NT$500' },
+    { k:'cost',   label:'產品成本',         unit:'NT$/頭',  def:64,    min:0, max:100000,   s:[0,300,1],       dp:4, hint:'可由「飼料廠換算」一鍵帶入' },
   ],
   broiler: [
     { k:'heads',  label:'每批入雛數',       unit:'隻',      def:30000, min:0, max:10000000, s:[0,100000,500],  dp:0 },
-    { k:'rate',   label:'基準育成率',       unit:'%',       def:94,    min:0, max:100,      s:[60,100,0.1],    dp:2, pct:true },
-    { k:'weight', label:'上市體重',         unit:'kg',      def:2,     min:0, max:100,      s:[1,4,0.05],      dp:2 },
-    { k:'price',  label:'毛雞價格',         unit:'NT$/kg',  def:40,    min:0, max:100000,   s:[15,80,0.5],     dp:2, hint:'示範值，請填當期價格' },
-    { k:'extra',  label:'多活一隻追加成本', unit:'NT$/隻',  def:40,    min:0, max:100000,   s:[0,120,1],       dp:2, hint:'主要為後續飼料' },
+    { k:'rate',   label:'基準育成率',       unit:'%',       def:95,    min:0, max:100,      s:[60,100,0.1],    dp:2, pct:true, hint:'白肉雞文獻估計約 97%，請依場內紀錄' },
+    { k:'weight', label:'上市體重',         unit:'kg',      def:2.2,   min:0, max:100,      s:[1,4,0.05],      dp:2, hint:'112 年生產費用調查每百隻 220 kg' },
+    { k:'price',  label:'毛雞價格',         unit:'NT$/kg',  def:57,    min:0, max:100000,   s:[15,90,0.5],     dp:2, hint:'113 年產地價 57.2；請填當期價格' },
+    { k:'extra',  label:'多活一隻追加成本', unit:'NT$/隻',  def:70,    min:0, max:100000,   s:[0,150,1],       dp:2, hint:'112 年每隻飼料費約 NT$72（早期死亡可省下大部分）' },
     { k:'cost',   label:'產品成本',         unit:'NT$/隻',  def:0.5,   min:0, max:10000,    s:[0,5,0.05],      dp:4 },
   ],
   layer: [
     { k:'heads',    label:'飼養隻數',             unit:'隻',        def:50000, min:0, max:10000000, s:[0,200000,1000], dp:0 },
-    { k:'rate',     label:'基準期間存活率',       unit:'%',         def:92,    min:0, max:100,      s:[60,100,0.1],    dp:2, pct:true },
+    { k:'rate',     label:'基準期間存活率',       unit:'%',         def:90,    min:0, max:100,      s:[60,100,0.1],    dp:2, pct:true, hint:'文獻估計蛋雞育成率約 88%' },
     { k:'egg',      label:'每多存活一隻增產蛋量', unit:'kg',        def:9,     min:0, max:1000,     s:[0,25,0.1],      dp:2, hint:'依死亡發生時間點估算' },
-    { k:'eggPrice', label:'蛋價',                 unit:'NT$/kg',    def:40,    min:0, max:100000,   s:[15,90,0.5],     dp:2, hint:'示範值，請填當期價格' },
-    { k:'fcr',      label:'料蛋比',               unit:'kg料/kg蛋', def:2.1,   min:0, max:20,       s:[1.5,3.5,0.01],  dp:3 },
-    { k:'feed',     label:'飼料價格',             unit:'NT$/kg',    def:12,    min:0, max:10000,    s:[5,30,0.1],      dp:2 },
+    { k:'eggPrice', label:'蛋價',                 unit:'NT$/kg',    def:52,    min:0, max:100000,   s:[15,90,0.5],     dp:2, hint:'113 年產地價 52.2、112 年 71.4，波動大，請填當期價格' },
+    { k:'fcr',      label:'料蛋比',               unit:'kg料/kg蛋', def:2.2,   min:0, max:20,       s:[1.5,3.5,0.01],  dp:3 },
+    { k:'feed',     label:'飼料價格',             unit:'NT$/kg',    def:18.5,  min:0, max:10000,    s:[5,30,0.1],      dp:2, hint:'料蛋比 × 飼料價 ≈ 112 年每公斤蛋飼料費 NT$40.8' },
     { k:'cost',     label:'產品成本',             unit:'NT$/隻/期', def:1.5,   min:0, max:10000,    s:[0,10,0.05],     dp:4 },
   ],
   feed: [
     { k:'dose',      label:'建議添加量',   unit:'kg/噸',  def:1,   min:0, max:1000,   s:[0,5,0.05],     dp:3, hint:'依產品規格書' },
     { k:'unitPrice', label:'產品單價',     unit:'NT$/kg', def:200, min:0, max:100000, s:[0,1000,5],     dp:2, hint:'依報價' },
-    { k:'intake',    label:'每頭豬耗料',   unit:'噸/頭',  def:0.3, min:0, max:10,     s:[0.1,0.5,0.01], dp:3, hint:'養至 120 kg 約 300 kg（林雍益，2022）' },
+    { k:'intake',    label:'每頭豬耗料',   unit:'噸/頭',  def:0.32, min:0, max:10,    s:[0.1,0.5,0.01], dp:3, hint:'養至 120 kg 約 300 kg（林雍益，2022），127 kg 約 320 kg' },
   ],
 };
 const ADV = {
@@ -430,7 +438,7 @@ const META = {
 };
 const LIVE = ['pig','broiler','layer'];
 const SCEN = [ { name:'保守', u:0.01 }, { name:'中等', u:0.02 }, { name:'樂觀', u:0.03 } ];
-const MATRIX_PRICES = [70, 80, 90, 100, 110];
+const MATRIX_PRICES = [80, 90, 100, 110, 120];
 
 /* ── 狀態 ── */
 const S = {}, A = {}, ERR = {}, SIM = {};
