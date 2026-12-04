@@ -300,6 +300,54 @@ body.present .concl:not(:empty){display:block;background:var(--blue);color:#fff;
 .btn-row .reset{grid-column:1/-1}
 .compact-note:empty{display:none}
 .rates small{color:var(--text3);font-size:11px;margin-left:2px}
+
+/* v4：簡報按鈕、改善因子 */
+.present-btn{height:32px;border-radius:16px;padding:0 13px;background:var(--blue);color:#fff;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 10px rgba(0,113,227,.35);white-space:nowrap}
+.present-btn:hover{background:#0077ED}
+.present-btn[aria-pressed="true"]{background:#1D1D1F;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.present-btn .pb-ico{font-size:11px}
+.present-exit{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:70;display:none;height:44px;border-radius:22px;padding:0 18px;background:#1D1D1F;color:#fff;font-size:15px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.3);align-items:center;gap:6px}
+body.present .present-exit{display:inline-flex}
+@media(max-width:430px){.tools{gap:6px}.pill{padding:0 9px}.present-btn{padding:0 10px}}
+.mode-seg{max-width:520px}
+.qtable{width:100%;border-collapse:collapse;font-size:13px;min-width:330px}
+.qtable th,.qtable td{padding:5px 4px;border-bottom:1px solid var(--line2);text-align:right;white-space:nowrap}
+.qtable th:first-child{text-align:left;font-weight:500;color:var(--text2);white-space:normal;min-width:84px}
+.qtable th small{display:block;font-size:10.5px;color:var(--text3)}
+.qtable thead th{font-weight:700;color:var(--text2)}
+.qtable tr.calc td{font-weight:600;font-size:12.5px}
+.qin{width:100%;min-width:58px;height:34px;border-radius:8px;background:var(--fill);border:1px solid transparent;text-align:right;font-size:15px;font-weight:600;padding:0 6px;outline:0}
+.qin:focus,.fin:focus{background:#fff;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,113,227,.15)}
+.qin.bad,.fin.bad{background:var(--orange-bg);border-color:#F2B35C}
+.fcards{display:grid;gap:10px}
+.fcard{border:1px solid var(--line);border-radius:14px;padding:12px;transition:opacity .2s}
+.fcard.off{opacity:.62}
+.fc-top{display:flex;align-items:center;gap:8px}
+.fc-top input[type=checkbox]{width:22px;height:22px;accent-color:var(--blue);flex-shrink:0}
+.fc-top .fname{flex:1 1 0;min-width:0;width:0;height:36px;border-radius:9px;background:var(--fill);border:1px solid transparent;padding:0 10px;font-size:15px;font-weight:600;text-align:left;outline:0}
+.fdel{width:32px;height:32px;border-radius:50%;background:var(--fill);color:var(--red);flex-shrink:0}
+.fc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+@media(min-width:700px){.fc-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.fc-grid label{font-size:11.5px;color:var(--text2);display:block;line-height:1.35}
+.fc-grid input,.fc-grid select{display:block;width:100%;height:36px;margin-top:3px;border-radius:9px;background:var(--fill);border:1px solid transparent;text-align:right;font-size:15px;font-weight:600;padding:0 8px;outline:0}
+.fc-grid select{text-align:left;-webkit-appearance:none;appearance:none}
+.fc-res{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px;font-size:12.5px;color:var(--text2)}
+.fc-res b{color:var(--text)}
+.vchip{font-size:12px;font-weight:700;border-radius:7px;padding:2px 8px;white-space:nowrap}
+.v-strong{background:var(--green-bg);color:var(--green)}.v-ok{background:var(--orange-bg);color:var(--orange)}.v-no{background:var(--red-bg);color:var(--red)}.v-free,.v-nodata{background:var(--fill);color:var(--text2)}
+.bechart{display:grid;gap:4px}
+.berow{display:grid;grid-template-columns:minmax(92px,34%) minmax(0,1fr) 52px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line2)}
+.berow.off{opacity:.55}
+.be-l{font-size:13px;line-height:1.3}.be-l small{display:block;font-size:11px;color:var(--text3)}
+.be-track{position:relative;height:12px;background:var(--fill);border-radius:6px}
+.be-bar{position:absolute;left:0;top:0;bottom:0;background:#C7C7CC;border-radius:6px}
+.be-dot{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.be-v{font-size:12.5px;font-weight:700;text-align:right}
+.be-axis{display:grid;grid-template-columns:minmax(92px,34%) minmax(0,1fr) 52px;gap:10px;font-size:11px;color:var(--text3);margin-top:4px}
+.be-axis span:nth-child(1){grid-column:2;justify-self:start}.be-axis span:nth-child(2){grid-column:2;justify-self:center;grid-row:1}.be-axis span:nth-child(3){grid-column:2;justify-self:end;grid-row:1}
+.qroi th.rh{white-space:normal;min-width:96px;font-weight:500}
+.shared-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.note-list p{font-size:13.5px;color:var(--text2);line-height:1.65;margin-bottom:8px}.note-list b{color:var(--text)}
 </style>
 </head>
 <body>
@@ -310,7 +358,7 @@ body.present .concl:not(:empty){display:block;background:var(--blue);color:#fff;
       <div class="tools">
         <button class="pill" id="langBtn" aria-label="Language">EN</button>
         <select class="pill" id="curSel" aria-label="Currency"></select>
-        <button class="switch" id="presentBtn" role="switch" aria-checked="false"><span class="sl" id="presentLbl"></span><span class="tr"></span></button>
+        <button class="present-btn" id="presentBtn" aria-pressed="false"><span class="pb-ico" aria-hidden="true">▶</span><span id="presentLbl"></span></button>
       </div>
     </div>
     <div class="seg" role="tablist" id="tabs" style="--n:4"><div class="seg-ind" id="segInd"></div></div>
@@ -319,6 +367,7 @@ body.present .concl:not(:empty){display:block;background:var(--blue);color:#fff;
 <main id="main"></main>
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="present-exit" id="presentExit"><span aria-hidden="true">✕</span><span id="presentExitLbl"></span></button>
 
 <!-- ═════════ 計算引擎（純函式，不碰 DOM） ═════════ -->
 <script id="engine">
@@ -486,6 +535,65 @@ const Engine = (() => {
     const z = (p1 - p2) / se;
     return { z, p: 2 * (1 - normCdf(Math.abs(z))) };
   }
+
+  /* ───── 改善因子組合（參考 factor_roi_calc.js，並修正：單選不折減、育成率上限 100%、無成本／無頭數判斷、一次性投資依頭數攤到各季、可攤提多年、全期依死亡比例加權） ───── */
+  const STG = ['lac', 'nur', 'fin'];
+  // 各階段救活後還要吃的飼料：可直接給 g.feedRemain，否則由（上市體重 − 階段平均死亡體重）× 換肉率推算
+  function feedRemainOf(g) {
+    if (g.feedRemain) return g.feedRemain;
+    const f = w => mul(pos(sub(g.saleWt, w)), g.fcr);
+    return { lac: f(g.dwLac), nur: f(g.dwNur), fin: f(g.dwFin) };
+  }
+  // 「全期」權重：各階段死亡頭數占比（weighted）；或三階段簡單平均（mean，原檔做法）
+  function stageWeights(g) {
+    if (g.allMode === 'mean') return { lac: 1 / 3, nur: 1 / 3, fin: 1 / 3 };
+    const l = g.mLac / 100, n = g.mNur / 100, f = g.mFin / 100;
+    const d = { lac: l, nur: (1 - l) * n, fin: (1 - l) * (1 - n) * f }, s = d.lac + d.nur + d.fin;
+    return s > 0 ? { lac: d.lac / s, nur: d.nur / s, fin: d.fin / s } : { lac: 1 / 3, nur: 1 / 3, fin: 1 / 3 };
+  }
+  function netSavedQ(q, g, stage) {
+    if (stage === 'all') { const w = stageWeights(g); return STG.reduce((s, k) => s + w[k] * netSavedQ(q, g, k), 0); }
+    const fr = feedRemainOf(g)[stage];
+    return sub(mul(q.hogPrice, g.saleWt), add(mul(fr, q.feedPrice), g.otherVar));
+  }
+  const annualOneTime = f => (f.years > 0 ? f.oneTime / f.years : f.oneTime);
+  function verdictOf(uplift, be, cost, heads) {
+    if (!(heads > 0)) return 'nodata';
+    if (!(cost > 0)) return 'free';
+    if (be == null || uplift < be) return 'no';
+    return uplift >= 2 * be ? 'strong' : 'ok';
+  }
+  function factorCalc(f, quarters, g) {
+    const H = quarters.reduce((s, q) => s + q.heads, 0), ot = annualOneTime(f);
+    const per = quarters.map(q => {
+      const net = netSavedQ(q, g, f.stage);
+      const share = H > 0 ? q.heads / H : 1 / quarters.length;          // 一次性投資依頭數比例攤到各季
+      const cost = mul(f.perHead, q.heads) + ot * share;
+      const extraHeads = q.heads * f.uplift / 100, profit = extraHeads * net - cost;
+      return { net, cost, extraHeads, profit, roi: cost > 0 ? profit / cost : null, breakeven: q.heads > 0 && net > 0 ? cost / (q.heads * net) * 100 : null };
+    });
+    const cost = mul(f.perHead, H) + ot;
+    const base = quarters.reduce((s, q) => s + q.heads * netSavedQ(q, g, f.stage), 0);  // 提升 100 個百分點的淨收入
+    const gain = base * f.uplift / 100, profit = gain - cost;
+    const breakeven = base > 0 ? cost / base * 100 : null;
+    return { per, heads: H, cost, base, gain, profit, extraHeads: H * f.uplift / 100, roi: cost > 0 ? profit / cost : null, breakeven, verdict: verdictOf(f.uplift, breakeven, cost, H) };
+  }
+  function comboCalc(factors, quarters, g) {
+    const sel = factors.filter(f => f.selected), H = quarters.reduce((s, q) => s + q.heads, 0);
+    const ov = sel.length >= 2 ? g.overlap : 1;                       // 只選一項時不折減
+    const cost = sel.reduce((s, f) => s + mul(f.perHead, H) + annualOneTime(f), 0);
+    const gain = sel.reduce((s, f) => s + quarters.reduce((t, q) => t + q.heads * f.uplift * ov / 100 * netSavedQ(q, g, f.stage), 0), 0);
+    const uplift = sel.reduce((s, f) => s + f.uplift, 0) * ov, profit = gain - cost;
+    const s0 = (1 - g.mLac / 100) * (1 - g.mNur / 100) * (1 - g.mFin / 100) * 100;   // 現行育成率（出生到上市）
+    const raw = s0 + uplift, newRate = Math.min(100, Math.max(0, raw));
+    return { count: sel.length, ov, cost, uplift, extraHeads: H * uplift / 100, gain, profit, roi: cost > 0 ? profit / cost : null, s0, newRate, capped: raw > 100, costPerHead: H > 0 ? cost / H : null };
+  }
+  // 與情境試算連動：保育入場頭數、保育到上市死亡率（%）
+  function factorLink(quarters, g) {
+    const H = quarters.reduce((s, q) => s + q.heads, 0);
+    return { nurseryHeads: H * (1 - g.mLac / 100), postMort: (1 - (1 - g.mNur / 100) * (1 - g.mFin / 100)) * 100 };
+  }
+
   // 顯著門檻：對照死亡率 m1%、兩組頭數 n1/n2，試驗組死亡率需降到多少（%）才達雙尾 p < alpha；做不到回傳 null
   const Z05 = 1.959963984540054;
   function sigThreshold(m1, n1, n2) {
@@ -503,7 +611,7 @@ const Engine = (() => {
     const pp = (p1 + p2) / 2;
     return Math.ceil(2 * pp * (1 - pp) * (Z05 / (p1 - p2)) ** 2);
   }
-  return { decs, mul, add, sub, grower, layer, contract, feed, trialGrower, trialLayer, propTest, normCdf, sigThreshold, nNeeded };
+  return { decs, mul, add, sub, grower, layer, contract, feed, trialGrower, trialLayer, propTest, normCdf, sigThreshold, nNeeded, feedRemainOf, stageWeights, netSavedQ, factorCalc, comboCalc, factorLink };
 })();
 </script>
 
@@ -633,7 +741,25 @@ const DER = {
     set: (m, st, v) => { if (v > 0) st.cycleDays = 365 / v; return ''; },
   },
 };
-const LINKED = new Set(['days', 'adg', 'batches', 'cycleDays']);
+// 改善因子：基本參數（出生頭數由四季加總；剩餘飼料由階段平均死亡體重推算，可直接改）
+const FXF = [
+  { k: 'born', l: ['年出生仔豬數', 'Piglets born / yr'], u: U.head, derived: true, min: 0, max: 1e8, s: [0, 60000, 100], dp: 0, h: ['四季加總；修改會平均分到四季', 'Sum of quarters; editing splits evenly'], sec: ['規模與各階段死亡率', 'Scale & stage mortality'] },
+  { k: 'mLac', l: ['哺乳期死亡率', 'Pre-weaning mortality'], u: U.pct, def: 16.6, max: 100, s: [0, 40, 0.1], dp: 2, pct: true, h: ['2021 年豬場平均離乳前死亡率 16.6%（畜試所簡報）', '2021 farm average 16.6% (TLRI slides)'] },
+  { k: 'mNur', l: ['保育期死亡率', 'Nursery mortality'], u: U.pct, est: true, def: 10, max: 100, s: [0, 30, 0.1], dp: 2, pct: true, h: ['保育＋肥育合計約 15%（MSY÷PSY）；兩階段拆分為推估', 'Nursery+finishing ≈15% (MSY÷PSY); split estimated'] },
+  { k: 'mFin', l: ['肥育期死亡率', 'Finishing mortality'], u: U.pct, est: true, def: 5.6, max: 100, s: [0, 20, 0.1], dp: 2, pct: true },
+  { k: 'fLac', l: ['哺乳期救活後還要吃', 'Feed left if saved in farrowing'], u: U.kg, est: true, derived: true, min: 0, max: 2000, s: [0, 450, 1], dp: 1, h: ['＝（上市體重 − 平均死亡體重 3 kg）× 換肉率', '= (sale − 3 kg at death) × FCR'], sec: ['救活一頭還要吃多少飼料', 'Feed still needed per saved pig'] },
+  { k: 'fNur', l: ['保育期救活後還要吃', 'Feed left if saved in nursery'], u: U.kg, est: true, derived: true, min: 0, max: 2000, s: [0, 450, 1], dp: 1, h: ['平均死亡體重以 15 kg 推算', 'Assumes 15 kg at death'] },
+  { k: 'fFin', l: ['肥育期救活後還要吃', 'Feed left if saved in finishing'], u: U.kg, est: true, derived: true, min: 0, max: 2000, s: [0, 450, 1], dp: 1, h: ['平均死亡體重以 70 kg 推算', 'Assumes 70 kg at death'] },
+  { k: 'overlap', l: ['重疊折減', 'Overlap factor'], u: U.pct, est: true, def: 70, max: 100, s: [0, 100, 1], dp: 2, h: ['勾選 2 項以上才套用：多項同時做，效果不會完全相加', 'Applied only with 2+ factors: effects do not fully add up'], sec: ['組合設定', 'Combination'] },
+];
+const FX_DW = { dwLac: 3, dwNur: 15, dwFin: 70 };
+const feedDer = key => ({
+  get: () => Engine.feedRemainOf(fxG())[{ dwLac: 'lac', dwNur: 'nur', dwFin: 'fin' }[key]],
+  set: (m, st, v) => { if (!(S.pig.fcr > 0)) return tt('換肉率為 0，無法回推', 'FCR is 0'); st[key] = S.pig.saleWt - v / S.pig.fcr; return ''; },
+});
+DER.born = { get: () => QS.reduce((a, q) => a + q.heads, 0), set: (m, st, v) => { QS.forEach(q => { q.heads = v / 4; }); loadFactorUI(); return ''; } };
+DER.fLac = feedDer('dwLac'); DER.fNur = feedDer('dwNur'); DER.fFin = feedDer('dwFin');
+const LINKED = new Set(['days', 'adg', 'batches', 'cycleDays', 'born', 'fLac', 'fNur', 'fFin', 'heads', 'mort']);
 
 // 試驗組 vs 對照組：每組欄位（表格式輸入）＋共用參數
 const TG = {
@@ -699,6 +825,26 @@ const SCEN = [{ n: ['保守', 'Conservative'], u: 0.01 }, { n: ['中等', 'Moder
 /* ───────── 狀態 ───────── */
 const S = {}, A = {}, TC = {}, TT = {}, TSV = {}, ERR = {}, SIM = {}, MODE = {}, OPEN = {}, CT = {}, MX = {};
 let BMODE = 'self', FTYPE = 'head', COMPACT = window.innerWidth < 600;
+const FX = {}; let QS = [], FACT = [];
+const FACT_DEF = [
+  { name: ['生物安全：設備改善', 'Biosecurity: facilities'], stage: 'all', perHead: 0, oneTime: 200000, years: 1, uplift: 0.6, selected: true },
+  { name: ['生物安全：消毒程序', 'Biosecurity: disinfection'], stage: 'all', perHead: 8, oneTime: 0, years: 1, uplift: 0.4, selected: true },
+  { name: ['飼料添加劑', 'Feed additive'], stage: 'all', perHead: 62.4, oneTime: 0, years: 1, uplift: 1.0, selected: true },
+  { name: ['初乳與仔豬照護', 'Colostrum & piglet care'], stage: 'lac', perHead: 20, oneTime: 0, years: 1, uplift: 0.7, selected: true },
+  { name: ['保育舍保溫', 'Nursery heating'], stage: 'nur', perHead: 10, oneTime: 100000, years: 1, uplift: 0.5, selected: true },
+  { name: ['保育舍通風', 'Nursery ventilation'], stage: 'nur', perHead: 5, oneTime: 100000, years: 1, uplift: 0.4, selected: true },
+  { name: ['飲水管線清潔', 'Water line cleaning'], stage: 'all', perHead: 0, oneTime: 120000, years: 1, uplift: 0.4, selected: true },
+  { name: ['離乳／保育料升級', 'Weaner / nursery feed upgrade'], stage: 'nur', perHead: 80, oneTime: 0, years: 1, uplift: 1.2, selected: true },
+  { name: ['藥品醫療：針劑施打', 'Medication: injections'], stage: 'nur', perHead: 35, oneTime: 0, years: 1, uplift: 0.8, selected: false },
+  { name: ['藥品醫療：飼料內給藥', 'Medication: in-feed'], stage: 'nur', perHead: 25, oneTime: 0, years: 1, uplift: 0.6, selected: false },
+];
+function resetFactor() {
+  FXF.forEach(f => { if (!f.derived) FX[f.k] = f.def; });
+  Object.assign(FX, FX_DW, { allMode: 'weighted', link: true });
+  QS = [82, 88, 103, 100].map(p => ({ heads: 3000, hogPrice: p, feedPrice: 15 }));
+  FACT = FACT_DEF.map(f => ({ ...f }));
+  if (ERR.pig) for (const k in ERR.pig) if (/^fx_/.test(k)) delete ERR.pig[k];
+}
 function resetMod(m) {
   S[m] = {}; ERR[m] = {};
   F[m].forEach(f => { if (!f.derived) S[m][f.k] = f.def; });
@@ -713,7 +859,7 @@ function resetTrial(m) {
   TS[m].forEach(f => TSV[m][f.k] = f.def);
   for (const k in ERR[m]) if (/^t[cts]_/.test(k)) delete ERR[m][k];
 }
-TABS.forEach(resetMod); LIVE.forEach(m => { resetTrial(m); MODE[m] = 'scen'; });
+TABS.forEach(resetMod); LIVE.forEach(m => { resetTrial(m); MODE[m] = 'scen'; }); resetFactor();
 
 /* ───────── 格式化（只在顯示時進行） ───────── */
 const fc = {};
@@ -955,10 +1101,12 @@ function trialHTML(m) {
 function liveHTML(m) {
   const M = META[m];
   return `<div class="page-h"><h1>${esc(L(M.h1))}</h1><p>${tt('黃金指標：死亡率需降低多少才回本', 'Key question: how much must mortality fall to pay back?')}</p></div>
-  <div class="seg mode-seg" role="tablist" data-m="${m}"><div class="seg-ind" style="transform:translateX(${MODE[m] === 'trial' ? 100 : 0}%)"></div>
-    <button role="tab" data-mode="scen" aria-selected="${MODE[m] === 'scen'}">${tt('情境試算', 'Scenarios')}</button><button role="tab" data-mode="trial" aria-selected="${MODE[m] === 'trial'}">${tt('試驗組 vs 對照組', 'Trial vs control')}</button></div>
+  ${(() => { const ms = m === 'pig' ? [['scen', tt('情境試算', 'Scenarios')], ['trial', tt('試驗對照', 'Trial vs control')], ['factor', tt('改善因子', 'Factors')]] : [['scen', tt('情境試算', 'Scenarios')], ['trial', tt('試驗組 vs 對照組', 'Trial vs control')]];
+    const i = Math.max(0, ms.findIndex(x => x[0] === MODE[m]));
+    return `<div class="seg mode-seg" role="tablist" data-m="${m}" style="--n:${ms.length}"><div class="seg-ind" style="transform:translateX(${i * 100}%)"></div>${ms.map(x => `<button role="tab" data-mode="${x[0]}" aria-selected="${MODE[m] === x[0]}">${esc(x[1])}</button>`).join('')}</div>`; })()}
   <div class="mode" data-mode="scen" ${MODE[m] === 'scen' ? '' : 'hidden'}>${scenHTML(m)}</div>
-  <div class="mode" data-mode="trial" ${MODE[m] === 'trial' ? '' : 'hidden'}>${trialHTML(m)}</div>`;
+  <div class="mode" data-mode="trial" ${MODE[m] === 'trial' ? '' : 'hidden'}>${trialHTML(m)}</div>
+  ${m === 'pig' ? `<div class="mode" data-mode="factor" ${MODE[m] === 'factor' ? '' : 'hidden'}>${factorHTML()}</div>` : ''}`;
 }
 
 function feedHTML() {
@@ -1001,6 +1149,141 @@ function footHTML() {
     <button class="btn ghost sm" data-act="rates-reset" style="margin-top:8px">${tt('還原預設匯率', 'Restore defaults')}</button></details>`;
 }
 
+/* ───────── 改善因子組合（豬場第三模式） ───────── */
+const STAGE_N = { all: ['全期', 'Whole cycle'], lac: ['哺乳', 'Farrowing'], nur: ['保育', 'Nursery'], fin: ['肥育', 'Finishing'] };
+const VERD = { strong: ['強烈建議', 'Strongly advised'], ok: ['可做（邊際）', 'Viable (marginal)'], no: ['不划算', 'Not worth it'], free: ['無成本', 'No cost'], nodata: ['無資料', 'No data'] };
+const vchip = v => `<span class="vchip v-${v}">${esc(L(VERD[v]))}</span>`;
+const fName = f => (typeof f.name === 'string' ? f.name : L(f.name));
+const fxG = () => ({ saleWt: S.pig.saleWt, fcr: S.pig.fcr, otherVar: S.pig.otherVar, overlap: FX.overlap / 100, dwLac: FX.dwLac, dwNur: FX.dwNur, dwFin: FX.dwFin, allMode: FX.allMode, mLac: FX.mLac, mNur: FX.mNur, mFin: FX.mFin });
+const Q_SRC = ['依新聞報導估計（春節後跌至 75 元、3–4 月多低於 80 元）', 'Est. from news (75 after Lunar New Year; mostly < 80 in Mar–Apr)'];
+
+function qtableHTML() {
+  const qn = ['Q1', 'Q2', 'Q3', 'Q4'];
+  return `<div class="tbl-wrap"><table class="qtable"><thead><tr><th></th>${qn.map(q => `<th>${q}</th>`).join('')}</tr></thead><tbody>
+    <tr><th>${tt('出生仔豬數', 'Piglets born')}<small>${tt('頭', 'head')}</small></th>${QS.map((q, i) => `<td><input class="qin" data-qi="${i}" data-k="heads" inputmode="decimal" value="${fmtIn({ dp: 0 }, q.heads)}" aria-label="Q${i + 1} heads"></td>`).join('')}</tr>
+    <tr><th>${tt('毛豬價格', 'Hog price')}<small>${esc(SYM())}/kg</small></th>${QS.map((q, i) => `<td><input class="qin" data-qi="${i}" data-k="hogPrice" data-money="1" inputmode="decimal" value="${fmtIn({ dp: 2, money: true }, q.hogPrice)}" aria-label="Q${i + 1} hog price"></td>`).join('')}</tr>
+    <tr><th>${tt('飼料價格', 'Feed price')}<small>${esc(SYM())}/kg</small></th>${QS.map((q, i) => `<td><input class="qin" data-qi="${i}" data-k="feedPrice" data-money="1" inputmode="decimal" value="${fmtIn({ dp: 2, money: true }, q.feedPrice)}" aria-label="Q${i + 1} feed price"></td>`).join('')}</tr>
+    <tr class="calc"><th>${tt('每頭售價', 'Revenue / pig')}</th>${QS.map((q, i) => `<td data-o="qs${i}">—</td>`).join('')}</tr>
+    ${['lac', 'nur', 'fin', 'all'].map(s => `<tr class="calc"><th>${tt('多活一頭淨收入', 'Net per saved pig')}・${esc(L(STAGE_N[s]))}</th>${QS.map((q, i) => `<td data-o="qn${s}${i}">—</td>`).join('')}</tr>`).join('')}
+    </tbody></table></div>`;
+}
+function fcardsHTML() {
+  return FACT.map((f, i) => `<div class="fcard${f.selected ? '' : ' off'}" data-fi="${i}">
+    <div class="fc-top"><input type="checkbox" class="fsel" data-fi="${i}" ${f.selected ? 'checked' : ''} aria-label="${tt('納入組合', 'Include in combination')}">
+      <input type="text" class="fin fname" data-fi="${i}" data-k="name" value="${esc(fName(f))}" aria-label="${tt('因子名稱', 'Factor name')}">
+      <button type="button" class="fdel" data-fdel="${i}" aria-label="${tt('刪除', 'Delete')}">✕</button></div>
+    <div class="fc-grid">
+      <label>${tt('作用階段', 'Stage')}<select class="fin" data-fi="${i}" data-k="stage">${['all', 'lac', 'nur', 'fin'].map(s => `<option value="${s}" ${s === f.stage ? 'selected' : ''}>${esc(L(STAGE_N[s]))}</option>`).join('')}</select></label>
+      <label>${tt('每頭成本', 'Cost / pig')}（${esc(SYM())}）<input class="fin" data-fi="${i}" data-k="perHead" data-money="1" inputmode="decimal" value="${fmtIn({ dp: 2, money: true }, f.perHead)}"></label>
+      <label>${tt('一次性投資', 'One-off investment')}（${esc(SYM())}）<input class="fin" data-fi="${i}" data-k="oneTime" data-money="1" inputmode="decimal" value="${fmtIn({ dp: 0, money: true }, f.oneTime)}"></label>
+      <label>${tt('攤提年數', 'Years to amortize')}<input class="fin" data-fi="${i}" data-k="years" inputmode="decimal" value="${fmtIn({ dp: 1 }, f.years)}"></label>
+      <label>${tt('預期提升（百分點）', 'Expected gain (pp)')}<span class="est-tag">${tt('示範假設', 'Demo')}</span><input class="fin" data-fi="${i}" data-k="uplift" inputmode="decimal" value="${fmtIn({ dp: 2 }, f.uplift)}"></label>
+    </div>
+    <div class="fc-res" data-o="fr${i}"></div></div>`).join('');
+}
+function factorHTML() {
+  return `<div class="concl" data-o="concl"></div>
+  ${heroHTML(tt('組合全年淨利', 'Combination net profit / yr'), tt('組合 ROI', 'Combination ROI'), tt('育成率（出生到上市）', 'Survival (birth to market)'))}
+  <div class="present-params" data-o="fparams"></div><div class="alerts" data-o="falerts"></div>
+  <div class="layout">
+    <div class="col-in">
+      <div class="card"><div class="card-h"><h2>${tt('基本參數', 'Base parameters')}</h2><span class="tag">${tt('改善因子', 'Factors')}</span></div>
+        <div class="fields">${FXF.map(f => fieldHTML('pig', f, 'fx')).join('')}</div>
+        <div class="sec-t">${tt('「全期」因子怎麼算', 'How “whole cycle” is weighted')}</div>${segHTML('allmode', FX.allMode, [['weighted', tt('依死亡占比加權', 'By share of deaths')], ['mean', tt('三階段平均（原檔）', 'Simple average')]], 'wide-seg')}
+        <div class="sec-t">${tt('與情境試算連動', 'Link to Scenarios')}</div>${segHTML('flink', FX.link ? 'on' : 'off', [['on', tt('連動', 'Linked')], ['off', tt('不連動', 'Off')]], 'wide-seg')}
+        <p class="hint" style="margin-top:6px">${tt('連動時，情境試算的「年入保育頭數」與「基準死亡率」由這裡的出生頭數與階段死亡率推出。', 'When linked, Scenarios use nursery heads and post-weaning mortality derived here.')}</p>
+        <div class="sec-t">${tt('沿用情境試算的參數', 'Shared with Scenarios')}</div><div class="shared-chips" data-o="fshared"></div>
+        ${btnRow('pig', 'freset')}</div>
+      <div class="card"><div class="card-h"><h2>${tt('四季頭數與價格', 'Quarterly heads & prices')}</h2></div>
+        <p class="hint" style="margin:-6px 0 8px">${tt('豬價為 2026 年各季估計值，', 'Hog prices are 2026 quarterly estimates, ')}${esc(L(Q_SRC))}${tt('；飼料查無季別資料，四季同值。請換成畜產會月報或實際進貨價。', '; no quarterly feed data, so all equal. Replace with official monthly data or actual costs.')}</p>
+        <div data-o="qtable">${qtableHTML()}</div></div>
+    </div>
+    <div class="col-out">
+      <div class="card"><div class="card-h"><h2>${tt('組合合計（只計勾選的因子）', 'Combination (selected factors)')}</h2></div><div class="tiles" data-o="combo"></div></div>
+      <div class="card"><div class="card-h"><h2>${tt('回本點 vs 預期提升', 'Breakeven vs expected gain')}</h2><span class="hint">${tt('圓點落在灰條右邊＝可回本；超過 2 倍＝強烈建議', 'Dot right of the grey bar = pays back; beyond 2× = strongly advised')}</span></div>
+        <div data-o="bechart"></div>
+        <div class="legend"><span><i style="background:#C7C7CC"></i>${tt('回本所需提升', 'Breakeven gain')}</span><span><i style="background:var(--green);border-radius:50%"></i>${tt('強烈建議', 'Strong')}</span><span><i style="background:#E08600;border-radius:50%"></i>${tt('可做', 'Viable')}</span><span><i style="background:var(--red);border-radius:50%"></i>${tt('不划算', 'Not worth it')}</span></div></div>
+      <div class="card"><div class="card-h"><h2>${tt('因子清單', 'Factors')}</h2><span class="tag">${tt('數字為示範假設', 'Demo assumptions')}</span></div>
+        <p class="hint" style="margin:-6px 0 10px">${tt('「預期提升」與「每頭成本」查無可直接引用的文獻，均為示範假設，不代表任何產品的實際效果；請以場試、歷史資料或文獻替換。預期提升可填負值（例如保溫或通風做過頭）。', 'Expected gains and costs are demo assumptions with no directly citable source — not product claims. Replace with trial, historical or published data. Negative gains are allowed (e.g. over-heating).')}</p>
+        <div class="fcards" data-o="fcards">${fcardsHTML()}</div>
+        <button type="button" class="btn ghost block" data-act="fadd" style="margin-top:10px">${tt('＋ 新增因子', '+ Add factor')}</button></div>
+      <div class="card"><div class="card-h"><h2>${tt('四季 ROI 比較', 'ROI by quarter')}</h2><span class="hint">${tt('豬價高、飼料便宜的季節較容易回本；一次性投資依各季頭數比例攤', 'Easier to pay back when hogs are dear and feed cheap; one-off cost split by heads')}</span></div>
+        <div class="tbl-wrap"><table class="matrix qroi" data-o="qroi"></table></div>
+        <div class="mx-legend"><span>${tt('虧損', 'Loss')}</span><span class="grad"></span><span>${tt('獲利', 'Gain')}</span></div></div>
+      <div class="card"><div class="card-h"><h2>${tt('使用提醒與參考案例', 'Notes & reference cases')}</h2></div><div class="note-list">
+        <p><b>${tt('保溫與通風', 'Heating & ventilation')}</b>：${tt('兩者要取得平衡。過度保溫會悶熱、空氣品質變差；過度通風會讓仔豬受寒，增加下痢與呼吸道問題。做過頭時可在「預期提升」填負值試算。', 'Balance the two: over-heating worsens air quality, over-ventilating chills piglets. Enter a negative gain to model overdoing it.')}</p>
+        <p><b>${tt('藥品醫療', 'Medication')}</b>：${tt('針劑施打與飼料內給藥分開列，預設不勾選，請依獸醫處方與用藥規範評估。針劑若需要額外人力，請把人工費併入「每頭成本」。', 'Injections and in-feed medication are listed separately and off by default — follow veterinary prescriptions. Add extra labor to cost per pig.')}</p>
+        <p><b>${tt('不列入的成本', 'Costs left out')}</b>：${tt('疫苗、人工、豬舍、設備折舊屬固定成本，不論豬死不死都要付，不算進「多活一頭的追加成本」。', 'Vaccines, labor, housing and depreciation are fixed costs and are not part of the extra cost of a saved pig.')}</p>
+        <p><b>${tt('參考案例（畜試所）', 'Reference cases (TLRI)')}</b>：${tt('輔導場為離乳仔豬前 7 天增餵液體飼料並注意保溫，仔豬死亡率由 15% 降至約 8%；使用新設施後育成率提升約 4.2%。個案結果，不代表一般效果，示範值已採較保守的數字。', 'Coached farms cut weaner mortality from 15% to about 8% with liquid feed in the first 7 days plus warmth; new facilities raised survival about 4.2%. Single cases, not typical effects; demo values are more conservative.')}</p>
+      </div></div>
+    </div>
+  </div>`;
+}
+function loadFactorUI() {
+  const p = page('pig'); if (!p) return;
+  const qt = p.querySelector('[data-o="qtable"]'), fc = p.querySelector('[data-o="fcards"]');
+  if (qt) qt.innerHTML = qtableHTML();
+  if (fc) fc.innerHTML = fcardsHTML();
+}
+function renderFactor() {
+  const m = 'pig', g = fxG(), ns = L(META.pig.n);
+  const fo = k => out(m, k, 'factor');
+  const res = FACT.map(f => Engine.factorCalc(f, QS, g)), combo = Engine.comboCalc(FACT, QS, g);
+  R_.factor = { res, combo, g };
+  // 四季表計算列
+  QS.forEach((q, i) => { set(fo('qs' + i), money(Engine.mul(q.hogPrice, g.saleWt))); ['lac', 'nur', 'fin', 'all'].forEach(s => { const v = Engine.netSavedQ(q, g, s); set(fo('qn' + s + i), money(v, { compact: true }), v > 0 ? '' : 'neg'); }); });
+  // 沿用參數
+  fo('fshared').innerHTML = `<span class="pp">${tt('上市體重', 'Sale weight')} <b>${num(S.pig.saleWt, 1)}</b> kg</span><span class="pp">${tt('換肉率', 'FCR')} <b>${num(S.pig.fcr, 2)}</b></span><span class="pp">${tt('其他變動成本', 'Other variable')} <b>${money(S.pig.otherVar)}</b></span><button class="link-btn" data-gomode="scen">${tt('到情境試算修改 ›', 'Edit in Scenarios ›')}</button>`;
+  // 因子卡結果
+  res.forEach((r, i) => {
+    const el = fo('fr' + i); if (!el) return;
+    el.innerHTML = `<span>${tt('全年成本', 'Annual cost')} <b>${money(r.cost)}</b></span><span>${tt('回本點', 'Breakeven')} <b>${r.breakeven == null ? '—' : num(r.breakeven, 2) + ' pp'}</b></span><span>${tt('淨利', 'Profit')} <b class="${cls(r.profit)}">${money(r.profit, { sign: true })}</b></span><span>ROI <b class="${r.roi == null ? 'mut' : cls(r.roi)}">${r.roi == null ? 'N/A' : pct(r.roi, 0, true)}</b></span>${vchip(r.verdict)}`;
+    const card = el.closest('.fcard'); if (card) card.classList.toggle('off', !FACT[i].selected);
+  });
+  // 回本點 vs 預期提升（依 ROI 排序）
+  const order = FACT.map((f, i) => i).sort((a, b) => (res[b].roi ?? -Infinity) - (res[a].roi ?? -Infinity));
+  const mx = Math.max(0.5, ...res.map(r => r.breakeven || 0), ...FACT.map(f => f.uplift)) * 1.12;
+  const dotC = { strong: 'var(--green)', ok: '#E08600', no: 'var(--red)', free: '#AEAEB2', nodata: '#AEAEB2' };
+  fo('bechart').innerHTML = `<div class="bechart">${order.map(i => { const f = FACT[i], r = res[i], be = r.breakeven, up = f.uplift;
+    return `<div class="berow${f.selected ? '' : ' off'}"><div class="be-l">${esc(fName(f))}<small>${esc(L(STAGE_N[f.stage]))}${f.selected ? '' : tt('・未勾選', ' · not selected')}</small></div>
+      <div class="be-track" title="${esc(tt(`回本 ${be == null ? '—' : num(be, 2)} pp；預期 ${num(up, 2)} pp`, `breakeven ${be == null ? '—' : num(be, 2)} pp; expected ${num(up, 2)} pp`))}">${be != null ? `<div class="be-bar" style="width:${Math.min(100, be / mx * 100).toFixed(2)}%"></div>` : ''}<div class="be-dot" style="left:${Math.max(0, Math.min(100, up / mx * 100)).toFixed(2)}%;background:${dotC[r.verdict]}"></div></div>
+      <div class="be-v">${r.roi == null ? 'N/A' : pct(r.roi, 0, true)}</div></div>`; }).join('')}</div><div class="be-axis"><span>0</span><span>${num(mx / 2, 2)}</span><span>${num(mx, 2)} pp</span></div>`;
+  // 四季 ROI 熱圖
+  const allR = res.flatMap(r => r.per.map(p => p.roi).concat(r.roi)).filter(ok), mxa = Math.max(0.01, ...allR.map(Math.abs));
+  const cell = v => (v == null ? `<td style="background:var(--fill);color:var(--text3)">N/A</td>` : `<td style="background:${mxColor(v, mxa)}">${pct(v, 0, true)}</td>`);
+  fo('qroi').innerHTML = `<thead><tr><th class="rh">${tt('因子', 'Factor')}</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>${tt('全年', 'Year')}</th></tr></thead><tbody>` +
+    FACT.map((f, i) => `<tr><th class="rh">${esc(fName(f))}</th>${res[i].per.map(p => cell(p.roi)).join('')}${cell(res[i].roi)}</tr>`).join('') + '</tbody>';
+  // 組合
+  const c = combo, tile = (l, v, k) => `<div class="tile"><div class="tl">${l}</div><div class="tv ${k || ''}">${v}</div></div>`;
+  fo('combo').innerHTML = tile(tt('勾選因子數', 'Selected'), `${c.count} ${tt('項', '')}`) + tile(tt('全年增加成本', 'Annual cost'), money(c.cost)) +
+    tile(tt('合計提升', 'Total gain') + (c.count >= 2 ? tt(`（×${num(FX.overlap, 0)}%）`, ` (×${num(FX.overlap, 0)}%)`) : ''), num(c.uplift, 2) + ' pp') + tile(tt('多活頭數', 'Extra pigs'), num(Math.round(c.extraHeads), 0)) +
+    tile(tt('增加淨收入', 'Added net value'), money(c.gain)) + tile(tt('淨利', 'Profit'), money(c.profit, { sign: true }), cls(c.profit)) +
+    tile('ROI', c.roi == null ? 'N/A' : pct(c.roi, 1, true), c.roi == null ? 'mut' : cls(c.roi)) + tile(tt('每頭增加成本', 'Cost per pig'), c.costPerHead == null ? '—' : money(c.costPerHead));
+  // Hero
+  set(fo('h1'), c.count ? money(c.profit, { sign: true }) : '—', c.count ? cls(c.profit) : 'mut');
+  set(fo('h1s'), tt(`勾選 ${c.count} 項・全年成本 ${money(c.cost)}`, `${c.count} selected · annual cost ${money(c.cost)}`));
+  set(fo('h2'), c.roi == null ? 'N/A' : pct(c.roi, 1, true), c.roi == null ? 'mut' : cls(c.roi));
+  set(fo('h2s'), c.roi == null ? '' : 1 + c.roi >= 0 ? tt(`每投入 ${SYM()}1 回收 ${SYM()}${num(1 + c.roi, 2)}`, `Each ${SYM()}1 returns ${SYM()}${num(1 + c.roi, 2)}`) : tt('增加收入不足以覆蓋成本', 'Gains do not cover the cost'));
+  set(fo('h3'), `${num(c.s0, 2)}% → ${num(c.newRate, 2)}%`, c.capped ? 'neg' : '');
+  set(fo('h3s'), tt(`多活約 ${num(Math.round(c.extraHeads), 0)} ${ns}／年`, `≈${num(Math.round(c.extraHeads), 0)} more ${ns} a year`) + (c.capped ? tt('・已達上限 100%', ' · capped at 100%') : ''));
+  // 警示
+  const al = [];
+  if (!(res[0] ? res[0].heads > 0 : QS.some(q => q.heads > 0))) al.push(['warn', tt('四季出生頭數合計為 0：請輸入頭數。', 'Total piglets born is 0 — enter head counts.')]);
+  if (c.capped) al.push(['warn', tt(`現行育成率 ${num(c.s0, 2)}% 加上合計提升 ${num(c.uplift, 2)} 個百分點超過 100%，已以 100% 顯示；請檢查預期提升是否過高。`, `Survival ${num(c.s0, 2)}% plus ${num(c.uplift, 2)} pp exceeds 100% — capped; check expected gains.`)]);
+  QS.forEach((q, i) => { const lo = ['lac', 'nur', 'fin'].filter(s => Engine.netSavedQ(q, g, s) <= 0); if (lo.length) al.push(['err', tt(`Q${i + 1} 救活${lo.map(s => L(STAGE_N[s])).join('、')}期的豬不賺錢（售價 ≤ 剩餘飼料 + 其他變動成本），請檢查豬價與飼料價。`, `Q${i + 1}: saving ${lo.map(s => L(STAGE_N[s])).join(', ')} pigs loses money — check prices.`)]); });
+  if (FX.link) al.push(['info', tt(`情境試算的年入保育頭數（${num(S.pig.heads, 0)}）與基準死亡率（${num(S.pig.mort, 2)}%）由此頁連動。`, `Scenarios use ${num(S.pig.heads, 0)} nursery pigs and ${num(S.pig.mort, 2)}% mortality from this page.`)]);
+  if (Object.entries(ERR.pig).some(([k, x]) => x && /^fx_/.test(k))) al.push(['info', tt('部分欄位已自動修正（橘色標示），請確認輸入。', 'Some fields were corrected — please check.')]);
+  fo('falerts').innerHTML = alertHTML(al);
+  fo('fparams').innerHTML = chips('pig', FXF, FX) + `<span class="pp">${tt('豬價', 'Hog')} <b>${QS.map(q => num(q.hogPrice / R(), 1)).join('／')}</b> ${esc(SYM())}/kg</span>`;
+  // 簡報結論
+  const sel = FACT.map((f, i) => ({ f, r: res[i] })).filter(x => x.f.selected && x.r.roi != null).sort((a, b) => b.r.roi - a.r.roi);
+  const bad = sel.filter(x => x.r.verdict === 'no').map(x => `「${fName(x.f)}」`);
+  set(fo('concl'), !c.count ? tt('請勾選要一起做的改善因子。', 'Select the factors to combine.') :
+    tt(`勾選 ${c.count} 項一起做：全年多花 ${money(c.cost)}，${c.profit >= 0 ? `淨賺 ${money(c.profit)}` : `淨虧 ${money(-c.profit)}`}（ROI ${pct(c.roi, 0, true)}）。`, `Doing ${c.count} together costs ${money(c.cost)} a year and ${c.profit >= 0 ? `nets ${money(c.profit)}` : `loses ${money(-c.profit)}`} (ROI ${pct(c.roi, 0, true)}). `) +
+    (sel.length ? tt(`單項 ROI 最高：「${fName(sel[0].f)}」${pct(sel[0].r.roi, 0, true)}`, `Best single ROI: “${fName(sel[0].f)}” ${pct(sel[0].r.roi, 0, true)}`) : '') +
+    (bad.length ? tt(`；${bad.join('、')}目前不划算，建議先做 ROI 高的。`, `; ${bad.join(', ')} not worth it now — start with the high-ROI ones.`) : tt('。', '.')));
+}
+
 let curTab = 'pig';
 function fmtTs(t) { const d = new Date(t), p = x => String(x).padStart(2, '0'); return `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`; }
 function build() {
@@ -1009,8 +1292,7 @@ function build() {
   document.title = tt('畜牧防線 ROI 試算器', 'Livestock ROI Calculator');
   document.getElementById('brand').textContent = tt('畜牧防線 ROI 試算器', 'Livestock ROI Calculator');
   document.getElementById('langBtn').textContent = lang === 'en' ? '中文' : 'EN';
-  document.getElementById('presentLbl').textContent = tt('簡報模式', 'Present');
-  document.getElementById('presentBtn').setAttribute('aria-label', tt('現場簡報模式', 'Presentation mode'));
+  updatePresentBtn();
   const cs = document.getElementById('curSel');
   cs.innerHTML = Object.keys(CUR).map(k => `<option value="${k}" ${k === cur ? 'selected' : ''}>${k}</option>`).join('');
   const tabs = document.getElementById('tabs');
@@ -1034,8 +1316,8 @@ const so = (m, k, txt, c) => set(out(m, k, LIVE.includes(m) ? 'scen' : null), tx
 const to = (m, k, txt, c) => set(out(m, k, 'trial'), txt, c);
 
 /* ───────── 欄位讀寫 ───────── */
-const defsOf = (m, g) => (g === 'adv' ? ADV[m] : g === 'ts' ? TS[m] : g === 'tc' || g === 'tt' ? TG[m] : g === 'ct' ? FC[m] : F[m]);
-const storeOf = (m, g) => (g === 'adv' ? A[m] : g === 'ts' ? TSV[m] : g === 'tc' ? TC[m] : g === 'tt' ? TT[m] : g === 'ct' ? CT[m] : S[m]);
+const defsOf = (m, g) => (g === 'fx' ? FXF : g === 'adv' ? ADV[m] : g === 'ts' ? TS[m] : g === 'tc' || g === 'tt' ? TG[m] : g === 'ct' ? FC[m] : F[m]);
+const storeOf = (m, g) => (g === 'fx' ? FX : g === 'adv' ? A[m] : g === 'ts' ? TSV[m] : g === 'tc' ? TC[m] : g === 'tt' ? TT[m] : g === 'ct' ? CT[m] : S[m]);
 function canonGet(m, g, f) { const st = storeOf(m, g); return f.derived ? DER[f.k].get(m, st) : st[f.k]; }
 function sliderFill(r) { const a = +r.min, b = +r.max, v = Math.min(b, Math.max(a, +r.value)); r.style.setProperty('--p', (b > a ? (v - a) / (b - a) * 100 : 0) + '%'); }
 function paint(el, f, canon, writeText) {
@@ -1073,6 +1355,7 @@ function applyValue(el, raw, commit, fromSlider) {
   else if (okv && canon > max) { canon = max; msg = f.pct ? tt('不可超過 100%', 'Cannot exceed 100%') : tt(`超過上限，已以 ${fmtIn(f, max)} 計算`, `Above max — using ${fmtIn(f, max)}`); }
   if (f.derived) { const e2 = DER[f.k].set(m, st, canon); if (e2) msg = e2; } // 連動欄位回寫來源（天數→日增重、批數→每批天數）
   else st[f.k] = canon;
+  if (m === 'pig' && g === 'in' && (f.k === 'heads' || f.k === 'mort') && FX.link) unlinkFactor();
   if (commit && msg && okv && !f.derived) msg = tt('已自動修正為 ', 'Corrected to ') + fmtIn(f, canon) + ' ' + unitTxt(f.u);
   if (el.classList.contains('tcell')) { if (commit) el.querySelector('input').value = fmtIn(f, canonGet(m, g, f)); }
   else paint(el, f, canonGet(m, g, f), fromSlider || commit);
@@ -1083,6 +1366,27 @@ main.addEventListener('input', e => {
   const t = e.target, el = t.closest('.field, .tcell');
   if (el) return applyValue(el, t.value, false, t.type === 'range');
   if (t.classList.contains('sim-range')) { SIM[t.dataset.m] = +t.value; recalc(); }
+});
+function qfInput(t, commit) {
+  const isQ = t.classList.contains('qin'), k = t.dataset.k;
+  if (k === 'name') { FACT[+t.dataset.fi].name = t.value; if (commit) recalc(); return; }
+  if (k === 'stage') { FACT[+t.dataset.fi].stage = t.value; recalc(); return; }
+  const p = parseNum(t.value), money = !!t.dataset.money;
+  const minV = k === 'uplift' ? -100 : 0, maxV = k === 'uplift' ? 100 : k === 'years' ? 100 : 1e9;
+  let v = p.ok ? (money ? Engine.mul(p.n, R()) : p.n) : 0, bad = !p.ok;
+  if (v < minV) { v = minV; bad = true; } if (v > maxV) { v = maxV; bad = true; }
+  if (k === 'years' && p.ok && v < 1) { v = 1; bad = true; }
+  t.classList.toggle('bad', bad && !commit);
+  if (isQ) QS[+t.dataset.qi][k] = v; else FACT[+t.dataset.fi][k] = v;
+  if (commit) { t.value = fmtIn({ dp: k === 'oneTime' || k === 'heads' ? 0 : 2, money }, v); t.classList.remove('bad'); if (bad) toast(tt('已自動修正為 ', 'Corrected to ') + t.value); }
+  if (isQ) refreshLinked('pig');
+  recalc();
+}
+main.addEventListener('input', e => { const t = e.target; if (t.classList.contains('qin') || (t.classList.contains('fin') && t.tagName === 'INPUT')) qfInput(t, false); });
+main.addEventListener('change', e => {
+  const t = e.target;
+  if (t.classList.contains('fsel')) { FACT[+t.dataset.fi].selected = t.checked; recalc(); return; }
+  if (t.classList.contains('qin') || t.classList.contains('fin')) { qfInput(t, true); return; }
 });
 main.addEventListener('change', e => { const el = e.target.closest('.field, .tcell'); if (el && e.target.type === 'text') applyValue(el, e.target.value, true, false); });
 main.addEventListener('focusin', e => { if (e.target.type === 'text') setTimeout(() => { try { e.target.select(); } catch (_) {} }, 0); });
@@ -1147,6 +1451,7 @@ function renderScen(m) {
   if (isC && !(r.batches > 0)) al.push(['warn', tt('每批天數為 0：無法換算年度效益。', 'Days per batch is 0 — no annual figure.')]);
   if (isL && v.remDays > v.layDays) al.push(['warn', tt('剩餘天數大於產蛋期天數，請確認。', 'Days left exceed the laying period — please check.')]);
   if (Object.entries(ERR[m]).some(([k, x]) => x && /^(in|adv|ct)_/.test(k))) al.push(['info', tt('部分欄位已自動修正（橘色標示），請確認輸入。', 'Some fields were corrected (orange) — please check.')]);
+  if (m === 'pig' && FX.link) al.push(['info', tt('「年入保育頭數」與「基準死亡率」目前由「改善因子」的出生頭數與階段死亡率連動；直接修改會解除連動。', 'Nursery heads and baseline mortality come from the Factors tab; editing them unlinks it.')]);
   out(m, 'alerts', 'scen').innerHTML = alertHTML(al);
 
   // 生長曲線（自營肉豬／肉雞）
@@ -1377,16 +1682,52 @@ function rateNote() {
   el.hidden = false;
   el.innerHTML = `<span>${tt(`目前以 <b>${cur}</b> 顯示：1 ${cur} = <b>${CUR[cur].r}</b> TWD`, `Showing <b>${cur}</b>: 1 ${cur} = <b>${CUR[cur].r}</b> TWD`)}</span><span class="mut">${RTS[cur] ? tt(`你於 ${fmtTs(RTS[cur])} 修改`, `edited ${fmtTs(RTS[cur])}`) : tt('預設：臺灣銀行月底結帳價（2026）', 'default: Bank of Taiwan month-end rate (2026)')}・${tt('計算一律以新台幣進行', 'math runs in TWD')}</span><button class="link-btn" data-act="rates">${tt('修改匯率 ›', 'Edit rates ›')}</button>`;
 }
+function unlinkFactor() {
+  FX.link = false;
+  page('pig').querySelectorAll('.seg').forEach(sg => { if (sg.querySelector('[data-flink]')) setSeg(sg, 'off'); });
+  toast(tt('已解除與「改善因子」的連動', 'Unlinked from Factors'));
+}
+function applyLink() {
+  if (!FX.link) return;
+  const lk = Engine.factorLink(QS, fxG());
+  S.pig.heads = lk.nurseryHeads; S.pig.mort = lk.postMort;
+}
 function recalc() {
   rateNote();
-  LIVE.forEach(m => { renderScen(m); if (MODE[m] === 'trial') renderTrial(m); refreshLinked(m); });
+  applyLink();
+  LIVE.forEach(m => { renderScen(m); if (MODE[m] === 'trial') renderTrial(m); if (m === 'pig' && MODE[m] === 'factor') renderFactor(); refreshLinked(m); });
   renderFeed();
 }
 
 /* ───────── 摘要 ───────── */
 /* kind = 'client'：直接貼 LINE 給客戶的精簡版；'detail'：含所有假設、參考值標記與統計細節的技服版 */
+function summaryFactor(det) {
+  const lines = [], P = x => { if (x) lines.push(x); }, d = new Date(), ds = `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`;
+  const { res, combo: c } = R_.factor, ns = L(META.pig.n);
+  P(`【${tt('畜牧防線 ROI 試算', 'Livestock ROI')}｜${tt('豬場｜改善因子組合', 'Swine | Factors')}${det ? tt('｜技服明細', ' | full detail') : ''}】${ds}`);
+  if (det) {
+    P(`▍${tt('基本參數', 'Base parameters')}`);
+    FXF.forEach(f => { const v = f.derived ? DER[f.k].get('pig', FX) : FX[f.k]; P(`・${L(f.l)}：${fmtIn(f, v)} ${unitTxt(f.u)}${f.est ? tt('（參考值）', ' (reference)') : ''}`); });
+    P(`・${tt('上市體重／換肉率／其他變動成本', 'Sale wt / FCR / other variable')}：${num(S.pig.saleWt, 1)} kg／${num(S.pig.fcr, 2)}／${money(S.pig.otherVar)}`);
+    P(`・${tt('「全期」計算', 'Whole-cycle weighting')}：${FX.allMode === 'mean' ? tt('三階段平均', 'simple average') : tt('依死亡占比加權', 'by share of deaths')}`);
+    P(`▍${tt('四季（頭數／豬價／飼料價）', 'Quarters (heads / hog / feed)')}`);
+    QS.forEach((q, i) => P(`・Q${i + 1}：${num(q.heads, 0)}／${money(q.hogPrice)}／${money(q.feedPrice)}`));
+  }
+  P(`▍${tt('各因子（全年）', 'Factors (annual)')}`);
+  const rows = FACT.map((f, i) => ({ f, r: res[i] })).filter(x => det || x.f.selected).sort((a, b) => (b.r.roi ?? -1e9) - (a.r.roi ?? -1e9));
+  rows.forEach(({ f, r }) => P(det
+    ? `・${fName(f)}［${L(STAGE_N[f.stage])}${f.selected ? '' : tt('，未勾選', ', not selected')}］${tt('每頭', 'per pig')} ${money(f.perHead)}／${tt('一次性', 'one-off')} ${money(f.oneTime)}÷${num(f.years, 1)}${tt('年', 'y')}／${tt('預期', 'exp.')} ${num(f.uplift, 2)}pp → ${tt('回本點', 'breakeven')} ${r.breakeven == null ? '—' : num(r.breakeven, 2) + 'pp'}｜${tt('淨利', 'profit')} ${money(r.profit, { sign: true })}｜ROI ${r.roi == null ? 'N/A' : pct(r.roi, 0, true)}｜${L(VERD[r.verdict])}｜Q1–Q4 ${r.per.map(p => (p.roi == null ? 'N/A' : pct(p.roi, 0))).join('/')}`
+    : `・${fName(f)}：ROI ${r.roi == null ? 'N/A' : pct(r.roi, 0, true)}（${L(VERD[r.verdict])}）`));
+  P(`▍${tt('組合', 'Combination')}`);
+  P(`・${tt('勾選', 'Selected')} ${c.count} ${tt('項：全年成本', ' — annual cost')} ${money(c.cost)}，${tt('淨利', 'profit')} ${money(c.profit, { sign: true })}（ROI ${c.roi == null ? 'N/A' : pct(c.roi, 1, true)}）`);
+  P(`・${tt('育成率', 'Survival')} ${num(c.s0, 2)}% → ${num(c.newRate, 2)}%（${tt('合計提升', 'gain')} ${num(c.uplift, 2)}pp${c.count >= 2 ? tt(`，已乘 ${num(FX.overlap, 0)}% 重疊折減`, `, ×${num(FX.overlap, 0)}% overlap`) : ''}；${tt('多活約', '≈')} ${num(Math.round(c.extraHeads), 0)} ${ns}）`);
+  P(cur === 'TWD' ? (det ? `${tt('幣別', 'Currency')}：TWD` : '') : `${tt('幣別', 'Currency')}：${cur}（1 ${cur} = ${CUR[cur].r} TWD）`);
+  P(tt('※ 因子的預期提升與成本為示範假設，非產品效果宣稱；請以場試或場內紀錄替換。豬價為 2026 年各季估計值。', '※ Factor gains and costs are demo assumptions, not product claims — replace with trial or farm data. Hog prices are 2026 quarterly estimates.'));
+  return lines.join('\n');
+}
 function summary(m, kind = 'client') {
   const det = kind === 'detail';
+  if (m === 'pig' && MODE.pig === 'factor') return summaryFactor(det);
   const lines = [], P = x => { if (x) lines.push(x); }, d = new Date(), ds = `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`;
   const title = sub => P(`【${tt('畜牧防線 ROI 試算', 'Livestock ROI')}｜${sub}${det ? tt('｜技服明細', ' | full detail') : ''}】${ds}`);
   const inputs = (defs, st, g) => defs.forEach(f => { const c = f.derived ? DER[f.k].get(m, st) : st[f.k]; P(`・${L(f.l)}：${ok(c) ? fmtIn(f, c) : '—'} ${unitTxt(f.u)}${f.est ? tt('（參考值）', ' (reference)') : ''}`); });
@@ -1483,7 +1824,8 @@ function setMode(m, md) {
   MODE[m] = md;
   const sg = page(m).querySelector('.mode-seg');
   sg.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.mode === md));
-  sg.querySelector('.seg-ind').style.transform = `translateX(${md === 'trial' ? 100 : 0}%)`;
+  const bi = [...sg.querySelectorAll('button')].findIndex(b => b.dataset.mode === md);
+  sg.querySelector('.seg-ind').style.transform = `translateX(${Math.max(0, bi) * 100}%)`;
   page(m).querySelectorAll('.mode').forEach(x => x.hidden = x.dataset.mode !== md);
   recalc();
 }
@@ -1523,6 +1865,10 @@ main.addEventListener('click', async e => {
     if (to !== FTYPE && st.saleWt > 0) { if (to === 'kg') st.feeKg = st.feeHead / st.saleWt; else st.feeHead = st.feeKg * st.saleWt; } // 換算成等值代養費
     FTYPE = to; page('broiler').dataset.ftype = to; setSeg(b.closest('.seg'), to); loadFields('broiler'); recalc(); return;
   }
+  if (b.dataset.allmode) { FX.allMode = b.dataset.allmode; setSeg(b.closest('.seg'), FX.allMode); refreshLinked('pig'); recalc(); return; }
+  if (b.dataset.flink) { FX.link = b.dataset.flink === 'on'; setSeg(b.closest('.seg'), b.dataset.flink); if (FX.link) { recalc(); loadFields('pig'); toast(tt('已與情境試算連動', 'Linked to Scenarios')); } else recalc(); return; }
+  if (b.dataset.gomode) { setMode('pig', b.dataset.gomode); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  if (b.dataset.fdel != null) { FACT.splice(+b.dataset.fdel, 1); loadFactorUI(); recalc(); return; }
   if (b.dataset.mx) { MX[pm] = b.dataset.mx; setSeg(b.closest('.seg'), b.dataset.mx); recalc(); return; }
   if (b.dataset.compact) {
     COMPACT = b.dataset.compact === 'on'; document.body.classList.toggle('compact', COMPACT);
@@ -1532,6 +1878,7 @@ main.addEventListener('click', async e => {
     const m = b.dataset.m, p = PRESETS[m][+b.dataset.preset];
     if (p.mode) { BMODE = p.mode; page('broiler').dataset.bmode = p.mode; page('broiler').querySelectorAll('.seg').forEach(sg => { if (sg.querySelector('[data-bmode]')) setSeg(sg, p.mode); }); }
     if (p.v) Object.assign(S[m], p.v);
+    if (m === 'pig' && p.v && 'heads' in p.v && FX.link) unlinkFactor();
     if (p.ct) Object.assign(CT[m], p.ct);
     loadFields(m); recalc(); toast(tt(`已套用：${L(p.n)}（其他參數保留）`, `Applied: ${L(p.n)} (other inputs kept)`)); return;
   }
@@ -1541,6 +1888,8 @@ main.addEventListener('click', async e => {
   if (b.dataset.sim) { const m = b.dataset.m; SIM[m] = Math.min(50, Math.max(0, SIM[m] + +b.dataset.sim)); recalc(); return; }
   const act = b.dataset.act, m = b.dataset.m;
   if (act === 'reset') { resetMod(m); loadFields(m); recalc(); toast(tt('已重設為示範值', 'Reset to demo values')); }
+  else if (act === 'fadd') { FACT.push({ name: tt('自訂因子', 'Custom factor'), stage: 'all', perHead: 0, oneTime: 0, years: 1, uplift: 0, selected: false }); loadFactorUI(); recalc(); const cs = page('pig').querySelectorAll('.fcard'); cs[cs.length - 1]?.querySelector('.fname')?.focus(); }
+  else if (act === 'freset') { resetFactor(); loadFields('pig'); loadFactorUI(); page('pig').querySelectorAll('.seg').forEach(sg => { if (sg.querySelector('[data-flink]')) setSeg(sg, 'on'); if (sg.querySelector('[data-allmode]')) setSeg(sg, 'weighted'); }); recalc(); toast(tt('已重設改善因子為示範值', 'Factors reset to demo values')); }
   else if (act === 'treset') { resetTrial(m); loadFields(m); loadTrial(m); recalc(); toast(tt('已重設試驗數據', 'Trial data reset')); }
   else if (act === 'copy') { const kind = b.dataset.kind || 'client'; const r = await copyText(summary(m, kind)); toast(r ? (kind === 'client' ? tt('已複製客戶版，可直接貼到 LINE', 'Client summary copied') : tt('已複製技服明細版', 'Full detail copied')) : tt('複製失敗，請手動選取文字', 'Copy failed')); }
   else if (act === 'rates') { const d = document.getElementById('ratesCard'); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }
@@ -1556,16 +1905,26 @@ main.addEventListener('click', async e => {
 document.getElementById('foot').addEventListener('change', e => {
   const k = e.target.dataset.rate; if (!k) return;
   const p = parseNum(e.target.value);
-  if (p.ok && p.n > 0) { CUR[k].r = p.n; RTS[k] = Date.now(); saveSet(); const sm = e.target.closest('.rate').querySelector('small'); if (sm) sm.textContent = fmtTs(RTS[k]); TABS.forEach(loadFields); LIVE.forEach(loadTrial); recalc(); toast(`1 ${k} = ${p.n} TWD`); }
+  if (p.ok && p.n > 0) { CUR[k].r = p.n; RTS[k] = Date.now(); saveSet(); const sm = e.target.closest('.rate').querySelector('small'); if (sm) sm.textContent = fmtTs(RTS[k]); TABS.forEach(loadFields); LIVE.forEach(loadTrial); loadFactorUI(); recalc(); toast(`1 ${k} = ${p.n} TWD`); }
   else { e.target.value = CUR[k].r; toast(tt('匯率需大於 0', 'Rate must be > 0')); }
 });
 document.getElementById('foot').addEventListener('click', e => {
   if (e.target.closest('[data-act="rates-reset"]')) { for (const k in DEF_RATES) { CUR[k].r = DEF_RATES[k]; delete RTS[k]; } saveSet(); document.getElementById('foot').innerHTML = footHTML(); TABS.forEach(loadFields); LIVE.forEach(loadTrial); recalc(); }
 });
 document.getElementById('langBtn').addEventListener('click', () => { lang = lang === 'en' ? 'zh' : 'en'; saveSet(); build(); });
-document.getElementById('curSel').addEventListener('change', e => { cur = e.target.value; saveSet(); TABS.forEach(loadFields); LIVE.forEach(loadTrial); recalc(); toast(tt(`幣別：${cur}（輸入與結果皆以此顯示）`, `Currency: ${cur}`)); });
-const pb = document.getElementById('presentBtn');
-pb.addEventListener('click', () => { const on = !document.body.classList.contains('present'); document.body.classList.toggle('present', on); pb.setAttribute('aria-checked', on); recalc(); window.scrollTo({ top: 0, behavior: 'smooth' }); toast(on ? tt('簡報模式：輸入已收合，KPI 放大', 'Presentation mode on') : tt('已回到編輯模式', 'Edit mode')); });
+document.getElementById('curSel').addEventListener('change', e => { cur = e.target.value; saveSet(); TABS.forEach(loadFields); LIVE.forEach(loadTrial); loadFactorUI(); recalc(); toast(tt(`幣別：${cur}（輸入與結果皆以此顯示）`, `Currency: ${cur}`)); });
+function updatePresentBtn() {
+  const on = document.body.classList.contains('present'), pb = document.getElementById('presentBtn');
+  pb.setAttribute('aria-pressed', on); pb.querySelector('.pb-ico').textContent = on ? '✕' : '▶';
+  document.getElementById('presentLbl').textContent = on ? tt('結束簡報', 'Exit') : tt('簡報模式', 'Present');
+  document.getElementById('presentExitLbl').textContent = tt('結束簡報', 'Exit presentation');
+}
+function togglePresent() {
+  const on = !document.body.classList.contains('present'); document.body.classList.toggle('present', on); updatePresentBtn(); recalc();
+  window.scrollTo({ top: 0, behavior: 'smooth' }); toast(on ? tt('簡報模式：輸入已收合，KPI 放大', 'Presentation mode on') : tt('已回到編輯模式', 'Edit mode'));
+}
+document.getElementById('presentBtn').addEventListener('click', togglePresent);
+document.getElementById('presentExit').addEventListener('click', togglePresent);
 
 build();
 go((location.hash || '').slice(1) || 'pig', false);
